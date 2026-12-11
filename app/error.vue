@@ -61,7 +61,6 @@ useHead({
   font-weight: 800;
   line-height: 1;
   color: var(--color-border);
-  -webkit-text-stroke: 2px var(--color-border-strong);
 }
 
 .error__text {

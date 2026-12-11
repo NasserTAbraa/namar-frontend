@@ -64,11 +64,11 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
 
     <div class="section">
       <div class="container layout">
-        <article
-          class="prose body"
-          :aria-label="$t('jobs.details')"
-        >
-          <ContentRenderer :value="current" />
+        <article :aria-label="$t('jobs.details')">
+          <ContentRenderer
+            :value="current"
+            class="prose"
+          />
         </article>
 
         <aside

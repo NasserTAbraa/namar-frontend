@@ -5,8 +5,8 @@ const locale = useContentLocale()
 const { date } = useFormat()
 
 const { data: doc } = await useAsyncData(
-  () => `legal-${props.page}-${locale.value}`,
-  () => queryCollection(`legal_${locale.value}`).path(`/${props.page}`).first(),
+  `legal-${props.page}-${locale}`,
+  () => queryCollection(`legal_${locale}`).path(`/${props.page}`).first(),
 )
 if (!doc.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 const current = computed(() => doc.value!)

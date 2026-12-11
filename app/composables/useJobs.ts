@@ -14,9 +14,9 @@ function today(): string {
 export function useJobs() {
   const locale = useContentLocale()
   return useAsyncData(
-    () => `jobs-${locale.value}`,
+    `jobs-${locale}`,
     async () => {
-      const rows = await queryCollection(`jobs_${locale.value}`).select(...SUMMARY_FIELDS).all()
+      const rows = await queryCollection(`jobs_${locale}`).select(...SUMMARY_FIELDS).all()
       const now = today()
       return sortJobs((rows as JobSummary[]).filter(job => isOpen(job, now)))
     },
@@ -27,7 +27,7 @@ export function useJobs() {
 export function useJob(slug: MaybeRefOrGetter<string>) {
   const locale = useContentLocale()
   return useAsyncData(
-    () => `job-${locale.value}-${toValue(slug)}`,
-    () => queryCollection(`jobs_${locale.value}`).path(`/jobs/${toValue(slug)}`).first(),
+    () => `job-${locale}-${toValue(slug)}`,
+    () => queryCollection(`jobs_${locale}`).path(`/jobs/${toValue(slug)}`).first(),
   )
 }

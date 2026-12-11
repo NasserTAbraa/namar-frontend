@@ -2,8 +2,8 @@
 export function useServices() {
   const locale = useContentLocale()
   return useAsyncData(
-    () => `services-${locale.value}`,
-    () => queryCollection(`services_${locale.value}`).order('order', 'ASC').all(),
+    `services-${locale}`,
+    () => queryCollection(`services_${locale}`).order('order', 'ASC').all(),
     { default: () => [] },
   )
 }
@@ -12,7 +12,7 @@ export function useServices() {
 export function usePeople(kind: 'team' | 'testimonials') {
   const locale = useContentLocale()
   return useAsyncData(
-    () => `${kind}-${locale.value}`,
-    () => queryCollection(`${kind}_${locale.value}`).first(),
+    `${kind}-${locale}`,
+    () => queryCollection(`${kind}_${locale}`).first(),
   )
 }

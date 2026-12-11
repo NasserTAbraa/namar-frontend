@@ -89,6 +89,10 @@ a:hover {
   max-inline-size: var(--measure);
 }
 
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
 .prose > * + * {
   margin-block-start: var(--space-4);
 }
@@ -96,6 +100,11 @@ a:hover {
 .prose h2 {
   font-size: var(--text-xl);
   margin-block-start: var(--space-8);
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-block-start: var(--space-3);
 }
 
 .prose h3 {

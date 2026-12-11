@@ -41,7 +41,7 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy': [
     'default-src \'self\'',
-    'script-src \'self\' \'unsafe-inline\'',
+    'script-src \'self\' \'unsafe-inline\' \'wasm-unsafe-eval\'',
     'style-src \'self\' \'unsafe-inline\'',
     'img-src \'self\' data:',
     'font-src \'self\'',
