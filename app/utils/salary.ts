@@ -1,8 +1,8 @@
 import type { JobSalary } from './jobFilter'
 
-export type SalaryMessage =
-  | { key: 'jobs.negotiable' }
-  | { key: 'jobs.salaryRange' | 'jobs.salaryFrom' | 'jobs.salaryUpTo', params: { min?: string, max?: string, currency: string, period: JobSalary['period'] } }
+export type SalaryMessage
+  = | { key: 'jobs.negotiable' }
+    | { key: 'jobs.salaryRange' | 'jobs.salaryFrom' | 'jobs.salaryUpTo', params: { min?: string, max?: string, currency: string, period: JobSalary['period'] } }
 
 /** Picks the right message for a salary; number formatting is done by the caller's locale. */
 export function salaryMessage(salary: JobSalary | undefined, formatNumber: (n: number) => string): SalaryMessage {

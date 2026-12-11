@@ -1,22 +1,28 @@
 import type { JobFilters, JobSummary } from '~/utils/jobFilter'
 
 /**
- * Filter state for the jobs listing, mirrored in the URL query so filtered views
- * can be shared and survive back/forward navigation.
+ * Filter state for the jobs listing, mirrored in the URL query so filtered views can be
+ * shared and survive back/forward. The page is prerendered without a query, so the URL is
+ * read only after mount; this keeps hydration identical to the static HTML.
  */
 export function useJobFilters(jobs: Ref<JobSummary[]>) {
   const route = useRoute()
   const router = useRouter()
+  const filters = ref<JobFilters>({ ...EMPTY_FILTERS })
 
-  const filters = computed<JobFilters>(() => parseFilters(route.query))
+  onMounted(() => {
+    watch(() => route.query, (query) => {
+      filters.value = parseFilters(query)
+    }, { immediate: true })
+  })
 
   function update(patch: Partial<JobFilters>) {
-    const next = { ...filters.value, ...patch }
-    router.replace({ query: filtersToQuery(next) })
+    filters.value = { ...filters.value, ...patch }
+    router.replace({ query: filtersToQuery(filters.value) })
   }
 
   function clear() {
-    router.replace({ query: {} })
+    update({ ...EMPTY_FILTERS })
   }
 
   const results = computed(() => filterJobs(jobs.value, filters.value))

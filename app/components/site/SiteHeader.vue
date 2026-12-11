@@ -112,7 +112,7 @@ watch(() => route.fullPath, closeMenu)
 
 .header__home {
   display: block;
-  block-size: 2.75rem;
+  block-size: 3.25rem;
   flex-shrink: 0;
 }
 

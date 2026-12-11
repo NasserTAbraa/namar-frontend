@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_payload.json
+Disallow: /__nuxt_content/
+
+Sitemap: https://namar-consulting.com/sitemap_index.xml

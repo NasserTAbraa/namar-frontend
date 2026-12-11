@@ -49,6 +49,11 @@ const localePath = useLocalePath()
             d="M4 146 C 160 154 300 96 400 54 C 480 20 545 10 596 26"
             pathLength="1"
           />
+          <path
+            class="crossing__shine"
+            d="M4 144 C 160 152 300 94 400 52 C 480 18 545 8 596 24"
+            pathLength="1"
+          />
         </svg>
 
         <div class="crossing__end crossing__end--end">
@@ -121,7 +126,8 @@ const localePath = useLocalePath()
 }
 
 .crossing__line,
-.crossing__shade {
+.crossing__shade,
+.crossing__shine {
   fill: none;
   stroke-linecap: round;
   stroke-dasharray: 1;
@@ -130,17 +136,24 @@ const localePath = useLocalePath()
 
 .crossing__line {
   stroke: var(--band-swoosh);
-  stroke-width: 4;
+  stroke-width: 7;
 }
 
 .crossing__shade {
   stroke: var(--band-swoosh-shade);
-  stroke-width: 2;
+  stroke-width: 3;
+}
+
+.crossing__shine {
+  stroke: var(--band-text);
+  stroke-width: 1.5;
+  opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .crossing__line,
-  .crossing__shade {
+  .crossing__shade,
+  .crossing__shine {
     animation: draw var(--duration-draw) var(--ease-out) 200ms both;
   }
 }

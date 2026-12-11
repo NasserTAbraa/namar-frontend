@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { JobSummary } from '~/utils/jobFilter'
 
-defineProps<{ job: Pick<JobSummary, 'location' | 'remote' | 'type' | 'department' | 'salary'> }>()
+defineProps<{ job: Pick<JobSummary, 'location' | 'type' | 'department' | 'salary'> & { remote?: boolean } }>()
 
 const { t } = useI18n()
 const { number } = useFormat()
@@ -17,7 +17,11 @@ function salaryText(job: Pick<JobSummary, 'salary'>) {
   <dl class="meta">
     <div>
       <dt>{{ $t('jobs.location') }}</dt>
-      <dd>{{ job.location }}<template v-if="job.remote && job.location !== $t('jobs.remote')"> ({{ $t('jobs.remote') }})</template></dd>
+      <dd>
+        {{ job.location }}<template v-if="job.remote && job.location !== $t('jobs.remote')">
+          ({{ $t('jobs.remote') }})
+        </template>
+      </dd>
     </div>
     <div>
       <dt>{{ $t('jobs.type') }}</dt>
