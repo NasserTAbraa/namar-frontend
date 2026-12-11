@@ -65,6 +65,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
 
   nitro: {
+    // Emit .br/.gz siblings; deploy/server.cjs serves them to clients that accept them.
+    compressPublicAssets: true,
     prerender: {
       crawlLinks: true,
       routes: ['/', '/en', '/sitemap.xml'],

@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
+    "pregenerate": "vitest run tests/contentParity.test.ts",
     "generate": "nuxt generate",
     "preview": "node deploy/server.cjs .output/public",
     "postinstall": "nuxt prepare",

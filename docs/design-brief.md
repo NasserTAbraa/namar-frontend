@@ -1,6 +1,6 @@
 # Namar: design brief and implementation plan
 
-Status: **awaiting approval**. Nothing is built yet.
+Status: **approved 2026-12-12, implemented.** See "Deviations" at the end.
 
 ## 1. Concept
 
@@ -218,3 +218,10 @@ A short `docs/deploy.md` will cover both.
 12. Review pass and fixes.
 
 Each step is one or more small commits.
+
+## Deviations from the plan (during build)
+
+- **robots.txt** is a static file in `public/` instead of `@nuxtjs/robots`. That module requires Node 22.22+/24.15+ at build time and adds nothing a static file cannot do here.
+- **Jobs parity check** runs as an npm `pregenerate` hook (`tests/contentParity.test.ts`), so `npm run generate` fails if a job or service exists in only one language.
+- **Language switch** reads the locale once per page (`useContentLocale`). Reactive keys made the outgoing page refetch and download Nuxt Content's SQLite WASM.
+- **Static assets** are precompressed (`.br`/`.gz`) at build time and served by `deploy/server.cjs`.
