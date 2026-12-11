@@ -10,7 +10,6 @@ const target = computed(() => (locale.value === 'ar' ? 'en' : 'ar'))
     :to="switchLocalePath(target)"
     :lang="target"
     :hreflang="target"
-    :aria-label="$t('lang.switchLabel')"
   >
     {{ $t('lang.switchTo') }}
   </NuxtLink>

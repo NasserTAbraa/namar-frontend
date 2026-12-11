@@ -60,7 +60,7 @@ useHead({
   font-size: clamp(5rem, 3rem + 10vw, 10rem);
   font-weight: 800;
   line-height: 1;
-  color: var(--color-border);
+  color: var(--color-border-strong);
 }
 
 .error__text {

@@ -61,6 +61,8 @@ function resolveFile(urlPath) {
   catch {
     return null
   }
+  // Never serve dotfiles such as .htaccess.
+  if (decoded.split('/').some(part => part.startsWith('.'))) return null
   const target = path.resolve(ROOT, `.${path.posix.normalize(decoded)}`)
   if (target !== ROOT && !target.startsWith(ROOT + path.sep)) return null
   const candidates = [target, path.join(target, 'index.html'), `${target}.html`]

@@ -108,6 +108,7 @@ export default defineNuxtConfig({
       name: 'Namar',
       url: SITE_URL,
       logo: `${SITE_URL}/brand/logo-light.svg`,
+      address: { addressLocality: 'Tartous', addressCountry: 'SY' },
     },
   },
 
