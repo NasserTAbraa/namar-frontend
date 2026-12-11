@@ -1,0 +1,19 @@
+# [PLACEHOLDER COPY] Review before launch.
+key: correspondence
+order: 3
+title: Business correspondence
+summary: Letters, emails and documents written clearly in Arabic and English, on time and in the right tone.
+what: We write and manage business correspondence on your behalf, from formal letters and offers to routine follow-ups with partners and authorities.
+forWho:
+  - Companies dealing with foreign partners in English
+  - International firms dealing with Syrian partners in Arabic
+  - Busy managers who need their correspondence handled reliably
+steps:
+  - title: Request
+    text: Send us what you need, with any background documents.
+  - title: Draft
+    text: We write a draft in the right language and tone.
+  - title: Review
+    text: You approve or request changes.
+  - title: Send and file
+    text: We send it, or hand it back ready to send, and keep a record.

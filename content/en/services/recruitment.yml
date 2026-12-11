@@ -1,0 +1,19 @@
+# [PLACEHOLDER COPY] Review before launch.
+key: recruitment
+order: 1
+title: Talent matching and recruitment
+summary: We find, screen and shortlist candidates, so you interview only the people worth meeting.
+what: You tell us the role, the team and what good looks like. We search our network and the market, screen every applicant against your brief, and hand you a short list with notes on each person.
+forWho:
+  - Companies hiring for one key role or a whole new team
+  - International employers hiring Syrian talent, on site or remote
+  - Candidates who want a role that fits their skills
+steps:
+  - title: Brief
+    text: A call to agree the role, salary range, timeline and must-haves.
+  - title: Search and screen
+    text: We source candidates, check CVs and hold first interviews.
+  - title: Shortlist
+    text: You get three to five candidates with a written assessment of each.
+  - title: Offer and follow-up
+    text: We help with the offer and check in after the first months.

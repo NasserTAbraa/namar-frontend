@@ -1,0 +1,191 @@
+/*
+ * Design tokens. The ONLY place colour values are defined.
+ * Brand values are taken verbatim from logo.svg; scales are OKLCH-derived (see docs/design-brief.md).
+ * Components must use semantic tokens (--color-*), never scale or brand tokens directly for text.
+ */
+:root {
+  /* Brand (exact logo values) */
+  --brand-navy-deep: #00152f;
+  --brand-navy: #003b85;
+  --brand-blue: #168cff;
+  --brand-blue-2: #087bdb;
+  --brand-silver: #aeb8c4;
+  --brand-steel: #65717e;
+
+  /* Navy scale */
+  --navy-50: #eff6ff;
+  --navy-100: #dce9fc;
+  --navy-200: #bbd3f5;
+  --navy-300: #8eb3e9;
+  --navy-400: #6193dc;
+  --navy-500: #3d74c3;
+  --navy-600: #2359a5;
+  --navy-700: #003b85;
+  --navy-800: #00285f;
+  --navy-900: #00152f;
+
+  /* Accent (electric blue) scale */
+  --blue-50: #eff6ff;
+  --blue-100: #d9eaff;
+  --blue-200: #b2d4ff;
+  --blue-300: #77b5ff;
+  --blue-400: #3796ff;
+  --blue-500: #007fed;
+  --blue-600: #0068c4;
+  --blue-700: #004280;
+
+  /* Neutrals tinted with the navy hue */
+  --neutral-0: #fdffff;
+  --neutral-50: #f6f9fd;
+  --neutral-100: #eef0f4;
+  --neutral-200: #dfe1e5;
+  --neutral-300: #c0c8d3;
+  --neutral-400: #989faa;
+  --neutral-500: #717882;
+  --neutral-600: #555b65;
+  --neutral-700: #3c434c;
+  --neutral-800: #232932;
+  --neutral-900: #11161e;
+  --white: #ffffff;
+
+  /* Dark-theme surfaces derived from --brand-navy-deep */
+  --navy-deep-surface: #0a2344;
+  --navy-deep-raised: #11305a;
+  --navy-deep-border: #1d3a63;
+  --navy-deep-border-strong: #6b7d97;
+  --navy-deep-muted: #a9b4c4;
+
+  /* Status */
+  --green-700: #1a7f4b;
+  --green-300: #4ccb8a;
+  --amber-700: #8a5a00;
+  --amber-300: #e6b450;
+  --red-700: #c0262d;
+  --red-300: #ff8a8e;
+
+  /* ---------- Semantic tokens: light (default) ---------- */
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-surface-raised: var(--white);
+  --color-text: var(--neutral-900);
+  --color-text-muted: var(--neutral-600);
+  --color-heading: var(--brand-navy-deep);
+  --color-link: var(--brand-navy);
+  --color-link-hover: var(--blue-600);
+  --color-accent-text: var(--blue-600);
+  --color-primary: var(--navy-800);
+  --color-primary-hover: var(--brand-navy);
+  --color-on-primary: var(--white);
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-500);
+  --color-focus: var(--blue-600);
+  --color-success: var(--green-700);
+  --color-warning: var(--amber-700);
+  --color-error: var(--red-700);
+  --color-placeholder-bg: var(--navy-50);
+  --color-placeholder-text: var(--navy-700);
+
+  /* The navy "band" (hero, footer) is navy in both themes */
+  --band-bg: var(--brand-navy-deep);
+  --band-text: var(--neutral-50);
+  --band-muted: var(--navy-deep-muted);
+  --band-accent: var(--brand-blue);
+  --band-link: var(--blue-300);
+  --band-border: var(--navy-deep-border);
+  --band-swoosh: var(--brand-silver);
+  --band-swoosh-shade: var(--brand-steel);
+  --band-primary: var(--blue-300);
+  --band-primary-hover: var(--blue-200);
+  --band-on-primary: var(--brand-navy-deep);
+
+  /* ---------- Type ---------- */
+  --font-display: 'Alexandria', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.3125rem;
+  --text-lg: clamp(1.375rem, 1.1rem + 1vw, 1.625rem);
+  --text-xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.0625rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.5625rem);
+  --text-3xl: clamp(2.125rem, 1.4rem + 3vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 1.5rem + 4.4vw, 4rem);
+  --leading-body: 1.8;
+  --leading-tight: 1.25;
+  --measure: 70ch;
+
+  /* ---------- Space ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+  --space-12: 8rem;
+  --section-gap: clamp(4rem, 10vw, 8rem);
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --content-max: 75rem;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --chamfer: 10px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --target-min: 44px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-draw: 900ms;
+
+  color-scheme: light;
+}
+
+:root:lang(en) {
+  --leading-body: 1.6;
+}
+
+/* ---------- Semantic tokens: dark ---------- */
+:root.dark {
+  --color-bg: var(--brand-navy-deep);
+  --color-surface: var(--navy-deep-surface);
+  --color-surface-raised: var(--navy-deep-raised);
+  --color-text: var(--neutral-50);
+  --color-text-muted: var(--navy-deep-muted);
+  --color-heading: var(--white);
+  --color-link: var(--blue-300);
+  --color-link-hover: var(--blue-200);
+  --color-accent-text: var(--blue-300);
+  --color-primary: var(--blue-300);
+  --color-primary-hover: var(--blue-200);
+  --color-on-primary: var(--brand-navy-deep);
+  --color-border: var(--navy-deep-border);
+  --color-border-strong: var(--navy-deep-border-strong);
+  --color-focus: var(--blue-300);
+  --color-success: var(--green-300);
+  --color-warning: var(--amber-300);
+  --color-error: var(--red-300);
+  --color-placeholder-bg: var(--navy-deep-raised);
+  --color-placeholder-text: var(--blue-200);
+
+  /* Band sits on a slightly lifted navy in dark mode so it stays distinct from the page. */
+  --band-bg: var(--navy-deep-surface);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-draw: 0ms;
+  }
+}
