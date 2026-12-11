@@ -31,7 +31,7 @@ npm run check:colors # no colour literals outside app/assets/css/tokens.css
 |---|---|
 | Jobs (one file per language, same file name) | `content/ar/jobs/*.md`, `content/en/jobs/*.md` |
 | Services | `content/{ar,en}/services/*.yml` |
-| Team, testimonials | `content/{ar,en}/team.yml`, `testimonials.yml` |
+| About page copy, team, testimonials | `content/{ar,en}/about.yml`, `team.yml`, `testimonials.yml` |
 | Privacy policy, terms | `content/{ar,en}/legal/*.md` |
 | Interface text (nav, buttons, page copy) | `i18n/locales/{ar,en}.json` |
 | Email, phone, WhatsApp, social links | `app/app.config.ts` |
@@ -53,7 +53,7 @@ Search the repo for `[PLACEHOLDER]` and `[DRAFT`:
 - **Web3Forms key**: `NUXT_PUBLIC_WEB3FORMS_KEY` at build time.
 - **Jobs**: all six are samples (`placeholder: true`).
 - **Testimonials and team**: sample entries; set `placeholder: false` once real.
-- **Service copy and About copy**: first drafts.
+- **Service copy and About copy** (`about.yml`, `placeholder: true`): first drafts; the About story is invented and must be replaced.
 - **All Arabic text**: first draft, needs native review.
 - **Legal pages**: drafts; must be reviewed by a qualified lawyer (bracketed items need your input). Set `draft: false` to remove the on-page notice.
 
