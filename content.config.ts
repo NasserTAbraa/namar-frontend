@@ -1,19 +1,22 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { JOB_DEPARTMENTS, JOB_TYPES } from './app/utils/jobFilter'
 
 /**
  * Content model. Every collection exists once per locale (content/ar, content/en).
- * Collection names follow `<kind>_<locale>`; see app/utils/content.ts for the typed lookup.
+ * Collection names follow `<kind>_<locale>`; composables pick the collection for the page locale.
  */
 const LOCALES = ['ar', 'en'] as const
 
 export const jobSchema = z.object({
   title: z.string(),
   description: z.string().max(200),
-  department: z.enum(['recruitment', 'finance', 'engineering', 'sales', 'operations', 'administration']),
+  department: z.enum(JOB_DEPARTMENTS),
   location: z.string(),
   country: z.string().length(2),
   remote: z.boolean().default(false),
-  type: z.enum(['full-time', 'part-time', 'contract', 'internship']),
+  type: z.enum(JOB_TYPES),
+  /** Raw markdown body, used for the full JobPosting description. Filled in by Nuxt Content. */
+  rawbody: z.string(),
   salary: z.object({
     min: z.number().positive().optional(),
     max: z.number().positive().optional(),
@@ -46,6 +49,14 @@ const peopleSchema = z.object({
   })),
 })
 
+const aboutSchema = z.object({
+  placeholder: z.boolean(),
+  story: z.array(z.string()),
+  mission: z.string(),
+  values: z.array(z.object({ title: z.string(), text: z.string() })),
+  approach: z.string(),
+})
+
 const legalSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -74,6 +85,11 @@ function localized() {
       type: 'data',
       source: `${locale}/testimonials.yml`,
       schema: peopleSchema,
+    })],
+    [`about_${locale}`, defineCollection({
+      type: 'data',
+      source: `${locale}/about.yml`,
+      schema: aboutSchema,
     })],
     [`legal_${locale}`, defineCollection({
       type: 'page',

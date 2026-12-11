@@ -6,7 +6,7 @@
  *   node server.cjs [rootDir]
  *
  * rootDir defaults to ./public next to this file. PORT defaults to 3000 (cPanel sets it).
- * Must stay in sync with deploy/.htaccess (same headers, same caching rules).
+ * Must stay in sync with public/.htaccess (same headers, same caching rules).
  */
 'use strict'
 
@@ -108,8 +108,10 @@ const server = http.createServer((req, res) => {
   const file = resolveFile(urlPath)
   if (file) return send(req, res, 200, file, urlPath)
 
-  const notFound = path.join(ROOT, '404.html')
-  if (fs.existsSync(notFound)) return send(req, res, 404, notFound, urlPath)
+  // Prerendered, localised not-found page (falls back to the SPA shell if missing).
+  const localeDir = urlPath === '/en' || urlPath.startsWith('/en/') ? 'en' : ''
+  const notFound = [path.join(ROOT, localeDir, 'not-found', 'index.html'), path.join(ROOT, '404.html')].find(file => fs.existsSync(file))
+  if (notFound) return send(req, res, 404, notFound, urlPath)
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
   res.end('Not found')
 })

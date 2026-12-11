@@ -25,7 +25,7 @@ watch(() => route.fullPath, closeMenu)
         class="header__home"
         :aria-label="$t('a11y.homeLink')"
       >
-        <SiteLogo variant="dark" />
+        <SiteLogo />
       </NuxtLink>
 
       <nav
@@ -68,7 +68,6 @@ watch(() => route.fullPath, closeMenu)
     >
       <div class="menu__top">
         <SiteLogo
-          variant="dark"
           class="menu__logo"
         />
         <button
@@ -114,10 +113,6 @@ watch(() => route.fullPath, closeMenu)
   display: block;
   block-size: 3.25rem;
   flex-shrink: 0;
-}
-
-.header__home :deep(.logo) {
-  block-size: 100%;
 }
 
 .header__nav {
@@ -173,7 +168,7 @@ watch(() => route.fullPath, closeMenu)
 }
 
 .menu::backdrop {
-  background: var(--brand-navy-deep);
+  background: var(--color-backdrop);
   opacity: 0.6;
 }
 

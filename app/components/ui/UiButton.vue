@@ -3,7 +3,6 @@ import type { RouteLocationRaw } from 'vue-router'
 
 const props = withDefaults(defineProps<{
   to?: RouteLocationRaw
-  href?: string
   variant?: 'primary' | 'secondary'
   /** 'band' adapts colours for the navy hero and CTA bands. */
   tone?: 'default' | 'band'
@@ -22,11 +21,6 @@ const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.to
   >
     <slot />
   </NuxtLink>
-  <a
-    v-else-if="href"
-    :href="href"
-    :class="classes"
-  ><slot /></a>
   <button
     v-else
     :type="type"
@@ -102,7 +96,6 @@ const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.to
 }
 
 .btn:disabled {
-  opacity: 0.7;
   cursor: progress;
 }
 </style>

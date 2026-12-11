@@ -26,7 +26,8 @@ usePageSeo({ title: () => current.value.title, description: () => current.value.
 type JobPostingInput = Parameters<typeof defineJobPosting>[0]
 
 useSchemaOrg([
-  defineJobPosting(jobPostingSchema(current.value) as JobPostingInput),
+  // Sample vacancies must not reach job search engines as real postings.
+  ...(current.value.placeholder ? [] : [defineJobPosting(jobPostingSchema(current.value) as JobPostingInput)]),
   defineBreadcrumb({
     itemListElement: [
       { name: t('nav.home'), item: localePath('/') },

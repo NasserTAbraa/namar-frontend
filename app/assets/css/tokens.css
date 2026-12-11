@@ -84,6 +84,8 @@
   --color-error: var(--red-700);
   --color-placeholder-bg: var(--navy-50);
   --color-placeholder-text: var(--navy-700);
+  --color-quote-rule: var(--brand-silver);
+  --color-backdrop: var(--brand-navy-deep);
 
   /* The navy "band" (hero, footer) is navy in both themes */
   --band-bg: var(--brand-navy-deep);

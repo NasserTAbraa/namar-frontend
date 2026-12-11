@@ -50,16 +50,34 @@
     "howLead": "Two sides, one process. We do the legwork in the middle.",
     "employersTitle": "If you're hiring",
     "employersSteps": [
-      { "title": "Tell us about the role", "text": "One call to agree what the job needs and what good looks like." },
-      { "title": "Meet a short list", "text": "We screen the market and send you three to five strong candidates." },
-      { "title": "Hire with confidence", "text": "We help with the offer and check in after the first months." }
+      {
+        "title": "Tell us about the role",
+        "text": "One call to agree what the job needs and what good looks like."
+      },
+      {
+        "title": "Meet a short list",
+        "text": "We screen the market and send you three to five strong candidates."
+      },
+      {
+        "title": "Hire with confidence",
+        "text": "We help with the offer and check in after the first months."
+      }
     ],
     "employersCta": "Start hiring",
     "candidatesTitle": "If you're looking for work",
     "candidatesSteps": [
-      { "title": "Find a role", "text": "Browse current vacancies or send us your CV for future roles." },
-      { "title": "Talk to us", "text": "We get to know your skills and what you want next." },
-      { "title": "Get introduced", "text": "We put you forward only for roles that fit." }
+      {
+        "title": "Find a role",
+        "text": "Browse current vacancies or send us your CV for future roles."
+      },
+      {
+        "title": "Talk to us",
+        "text": "We get to know your skills and what you want next."
+      },
+      {
+        "title": "Get introduced",
+        "text": "We put you forward only for roles that fit."
+      }
     ],
     "candidatesCta": "See open jobs",
     "servicesTitle": "What we do",
@@ -89,21 +107,9 @@
     "title": "About Namar",
     "lead": "We connect companies with the people they need, and help them communicate and work better.",
     "storyTitle": "Our story",
-    "story": [
-      "Namar started in Tartous with a simple observation: good companies and good people often miss each other. Job ads attract hundreds of CVs but few right fits, and capable candidates never hear about the roles that suit them.",
-      "We built Namar to sit in the middle and do the careful work of matching. Over time our clients asked for more, so we added business consulting and correspondence."
-    ],
     "missionTitle": "Our mission",
-    "mission": "To make hiring and business communication straightforward for companies in Syria and the companies that work with them.",
     "valuesTitle": "What we value",
-    "values": [
-      { "title": "Fit over volume", "text": "We send fewer candidates, and better ones." },
-      { "title": "Plain talk", "text": "Clear briefs, honest feedback and no jargon." },
-      { "title": "Discretion", "text": "Candidate and client information stays confidential." },
-      { "title": "Follow-through", "text": "We stay in touch after the hire or the project ends." }
-    ],
     "approachTitle": "Our approach",
-    "approach": "Every engagement starts with a conversation, not a form. We learn how your business works, agree what success looks like, and report back in writing at every step.",
     "teamTitle": "The team"
   },
   "jobs": {
@@ -127,7 +133,10 @@
     "salaryRange": "{min} to {max} {currency} per {period}",
     "salaryFrom": "From {min} {currency} per {period}",
     "salaryUpTo": "Up to {max} {currency} per {period}",
-    "period": { "month": "month", "year": "year" },
+    "period": {
+      "month": "month",
+      "year": "year"
+    },
     "posted": "Posted {date}",
     "closes": "Apply by {date}",
     "remote": "Remote",

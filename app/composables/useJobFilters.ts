@@ -16,9 +16,12 @@ export function useJobFilters(jobs: Ref<JobSummary[]>) {
     }, { immediate: true })
   })
 
+  /** Choosing a filter adds a history entry so Back undoes it; typing in search does not. */
   function update(patch: Partial<JobFilters>) {
     filters.value = { ...filters.value, ...patch }
-    router.replace({ query: filtersToQuery(filters.value) })
+    const location = { query: filtersToQuery(filters.value) }
+    if ('q' in patch && Object.keys(patch).length === 1) router.replace(location)
+    else router.push(location)
   }
 
   function clear() {

@@ -12,7 +12,6 @@ const legal = ['privacy', 'terms'] as const
     <div class="container footer__grid">
       <div class="footer__brand">
         <SiteLogo
-          variant="dark"
           class="footer__logo"
         />
         <p>{{ $t('footer.about') }}</p>

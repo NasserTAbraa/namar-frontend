@@ -10,6 +10,8 @@ export interface JobPostingSource {
   location: string
   country: string
   salary?: JobSalary
+  /** Raw markdown body of the job file. */
+  rawbody?: string
 }
 
 const EMPLOYMENT_TYPE: Record<JobType, string> = {
@@ -17,6 +19,22 @@ const EMPLOYMENT_TYPE: Record<JobType, string> = {
   'part-time': 'PART_TIME',
   'contract': 'CONTRACTOR',
   'internship': 'INTERN',
+}
+
+/**
+ * Plain-text full description for JobPosting: the summary plus the markdown body
+ * with frontmatter, comments and markdown syntax removed.
+ */
+export function jobDescriptionText(job: Pick<JobPostingSource, 'description' | 'rawbody'>): string {
+  const body = (job.rawbody ?? '')
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^[ \t]*[-*][ \t]+/gm, '• ')
+    .replace(/[*_`]/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+  return body ? `${job.description}\n\n${body}` : job.description
 }
 
 /**
@@ -28,7 +46,7 @@ export function jobPostingSchema(job: JobPostingSource): Record<string, unknown>
   const salary = job.salary
   return {
     title: job.title,
-    description: job.description,
+    description: jobDescriptionText(job),
     datePosted: job.posted,
     validThrough: job.validThrough,
     employmentType: EMPLOYMENT_TYPE[job.type],

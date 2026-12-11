@@ -1,52 +1,17 @@
-<script setup lang="ts">
-withDefaults(defineProps<{
-  /** 'auto' follows the colour theme; 'dark' is for navy bands in both themes. */
-  variant?: 'auto' | 'dark'
-}>(), { variant: 'auto' })
-</script>
-
 <template>
-  <span
+  <!-- Header, menu and footer all sit on the navy band in both themes, so they use the reversed logo. -->
+  <img
     class="logo"
-    :class="`logo--${variant}`"
+    src="/brand/logo-dark.svg"
+    :alt="$t('a11y.logoAlt')"
+    width="1085"
+    height="450"
   >
-    <img
-      v-if="variant === 'auto'"
-      class="logo__light"
-      src="/brand/logo-light.svg"
-      :alt="$t('a11y.logoAlt')"
-      width="1085"
-      height="450"
-    >
-    <img
-      class="logo__dark"
-      src="/brand/logo-dark.svg"
-      :alt="$t('a11y.logoAlt')"
-      width="1085"
-      height="450"
-    >
-  </span>
 </template>
 
 <style scoped>
 .logo {
-  display: block;
-}
-
-.logo img {
   inline-size: auto;
   block-size: 100%;
-}
-
-.logo--auto .logo__dark {
-  display: none;
-}
-
-:global(.dark) .logo--auto .logo__light {
-  display: none;
-}
-
-:global(.dark) .logo--auto .logo__dark {
-  display: block;
 }
 </style>

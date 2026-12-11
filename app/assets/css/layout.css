@@ -14,12 +14,6 @@
   background: var(--color-surface);
 }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--stack-gap, var(--space-4));
-}
-
 .cluster {
   display: flex;
   flex-wrap: wrap;

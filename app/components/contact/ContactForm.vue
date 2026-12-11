@@ -199,6 +199,11 @@ async function onSubmit() {
       <template v-else-if="status === 'failed'">
         {{ $t('contact.sendFailed') }}
         <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+        <a
+          :href="`https://wa.me/${contact.whatsapp}`"
+          rel="noopener"
+          target="_blank"
+        >{{ $t('contact.whatsappAction') }} <span class="visually-hidden">{{ $t('a11y.newTab') }}</span></a>
       </template>
     </p>
   </form>
@@ -265,6 +270,12 @@ async function onSubmit() {
 
 .status--failed {
   color: var(--color-error);
+}
+
+.status a {
+  display: inline-block;
+  margin-inline-end: var(--space-3);
+  color: inherit;
 }
 
 .status:focus {

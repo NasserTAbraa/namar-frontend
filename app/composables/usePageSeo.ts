@@ -6,6 +6,7 @@ interface PageSeoInput {
 
 /** Per-page title, description and Open Graph tags. Canonical and hreflang come from app.vue. */
 export function usePageSeo(input: PageSeoInput) {
+  const { t } = useI18n()
   const siteUrl = useSiteConfig().url
   const image = `${siteUrl}/og-image.png`
   useSeoMeta({
@@ -17,7 +18,7 @@ export function usePageSeo(input: PageSeoInput) {
     ogImage: image,
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageAlt: 'Namar',
+    ogImageAlt: () => t('meta.siteName'),
     twitterCard: 'summary_large_image',
   })
 }

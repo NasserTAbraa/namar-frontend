@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { jobPostingSchema, type JobPostingSource } from '../app/utils/jobPostingSchema'
+import { jobDescriptionText, jobPostingSchema, type JobPostingSource } from '../app/utils/jobPostingSchema'
 
 const base: JobPostingSource = {
   title: 'Accountant', description: 'd', posted: '2026-12-01', validThrough: '2027-01-01',
@@ -18,6 +18,12 @@ describe('jobPostingSchema', () => {
     const schema = jobPostingSchema({ ...base, remote: true })
     expect(schema).toMatchObject({ jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { name: 'SY' } })
     expect(schema).not.toHaveProperty('jobLocation')
+  })
+
+  it('builds a plain-text description from the summary and markdown body', () => {
+    const rawbody = '---\ntitle: x\n---\n<!-- note -->\n## About the role\n\nWork with **numbers**.\n\n- Close the books\n'
+    expect(jobDescriptionText({ description: 'Summary.', rawbody })).toBe('Summary.\n\nAbout the role\n\nWork with numbers.\n\n• Close the books')
+    expect(jobDescriptionText({ description: 'Summary.' })).toBe('Summary.')
   })
 
   it('includes salary when at least one bound is set', () => {

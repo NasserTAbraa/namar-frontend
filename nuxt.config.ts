@@ -24,6 +24,7 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' },
       ],
       meta: [
+        // Browser UI colour; must be a literal. Mirrors --brand-navy-deep in tokens.css.
         { name: 'theme-color', content: '#00152f' },
       ],
     },
@@ -69,7 +70,7 @@ export default defineNuxtConfig({
     compressPublicAssets: true,
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/en', '/sitemap.xml'],
+      routes: ['/', '/en', '/not-found', '/en/not-found', '/sitemap.xml'],
       failOnError: true,
     },
   },
@@ -115,6 +116,6 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
-    exclude: ['/200', '/404'],
+    exclude: ['/200', '/404', '/not-found', '/en/not-found'],
   },
 })

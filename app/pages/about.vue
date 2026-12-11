@@ -1,14 +1,10 @@
 <script setup lang="ts">
-interface Value { title: string, text: string }
-
-const { t, tm, rt } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
-const { data: team } = await usePeople('team')
+const { data: team } = await useSiteContent('team')
+const { data: about } = await useSiteContent('about')
 
 usePageSeo({ title: () => t('about.seoTitle'), description: () => t('about.seoDescription') })
-
-const story = computed(() => (tm('about.story') as string[]).map(p => rt(p)))
-const values = computed(() => (tm('about.values') as Value[]).map(v => ({ title: rt(v.title), text: rt(v.text) })))
 
 /** Initials for placeholder avatars; no stock photos. */
 function initials(name: string) {
@@ -24,16 +20,23 @@ function initials(name: string) {
     />
 
     <section
+      v-if="about"
       class="section"
       aria-labelledby="story-title"
     >
       <div class="container split">
-        <h2 id="story-title">
-          {{ $t('about.storyTitle') }}
-        </h2>
+        <div>
+          <h2 id="story-title">
+            {{ $t('about.storyTitle') }}
+          </h2>
+          <UiPlaceholderBadge
+            v-if="about.placeholder"
+            class="story__badge"
+          />
+        </div>
         <div class="prose">
           <p
-            v-for="(paragraph, i) in story"
+            v-for="(paragraph, i) in about.story"
             :key="i"
           >
             {{ paragraph }}
@@ -43,6 +46,7 @@ function initials(name: string) {
     </section>
 
     <section
+      v-if="about"
       class="mission"
       aria-labelledby="mission-title"
     >
@@ -54,12 +58,13 @@ function initials(name: string) {
           {{ $t('about.missionTitle') }}
         </h2>
         <p class="mission__text">
-          {{ $t('about.mission') }}
+          {{ about.mission }}
         </p>
       </div>
     </section>
 
     <section
+      v-if="about"
       class="section"
       aria-labelledby="values-title"
     >
@@ -72,7 +77,7 @@ function initials(name: string) {
         </h2>
         <dl class="values">
           <div
-            v-for="value in values"
+            v-for="value in about.values"
             :key="value.title"
           >
             <dt>{{ value.title }}</dt>
@@ -83,6 +88,7 @@ function initials(name: string) {
     </section>
 
     <section
+      v-if="about"
       class="section section--surface"
       aria-labelledby="approach-title"
     >
@@ -91,7 +97,7 @@ function initials(name: string) {
           {{ $t('about.approachTitle') }}
         </h2>
         <p class="prose approach">
-          {{ $t('about.approach') }}
+          {{ about.approach }}
         </p>
       </div>
     </section>
@@ -151,6 +157,10 @@ function initials(name: string) {
     grid-template-columns: 4fr 8fr;
     gap: var(--space-10);
   }
+}
+
+.story__badge {
+  margin-block-start: var(--space-3);
 }
 
 .approach {

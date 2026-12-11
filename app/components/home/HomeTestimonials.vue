@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: testimonials } = await usePeople('testimonials')
+const { data: testimonials } = await useSiteContent('testimonials')
 </script>
 
 <template>
@@ -64,7 +64,7 @@ blockquote {
   line-height: 1.5;
   color: var(--color-heading);
   padding-inline-start: var(--space-5);
-  border-inline-start: 3px solid var(--brand-silver);
+  border-inline-start: 3px solid var(--color-quote-rule);
 }
 
 figcaption {
