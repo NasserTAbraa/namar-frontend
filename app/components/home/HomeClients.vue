@@ -103,7 +103,6 @@ const clients = computed(() => home.value?.clients)
   font-weight: 600;
   white-space: nowrap;
   color: var(--color-text-muted);
-  opacity: 0.75;
 }
 
 .logo__mark {

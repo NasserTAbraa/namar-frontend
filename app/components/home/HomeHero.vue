@@ -19,7 +19,7 @@ const localePath = useLocalePath()
       <div class="hero__copy">
         <h1
           id="hero-title"
-          class="hero__title enter"
+          class="hero__title enter enter--lcp"
         >
           {{ $t('home.heroTitle') }}
         </h1>

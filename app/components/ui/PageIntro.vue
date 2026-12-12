@@ -20,7 +20,7 @@ defineProps<{ title: string, lead?: string }>()
         <slot name="before" />
       </div>
       <h1
-        class="intro__title enter"
+        class="intro__title enter enter--lcp"
         style="--i: 1"
       >
         {{ title }}

@@ -45,7 +45,7 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
         <ul
           v-if="results.length > 0"
           role="list"
-          class="grid"
+          class="jobs-grid"
         >
           <li
             v-for="(job, i) in results"
@@ -110,17 +110,17 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
   cursor: pointer;
 }
 
-.grid {
+.jobs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: var(--grid-gap);
 }
 
-.grid li {
+.jobs-grid li {
   display: flex;
 }
 
-.grid li > * {
+.jobs-grid li > * {
   flex: 1;
 }
 

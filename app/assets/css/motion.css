@@ -32,6 +32,17 @@
   animation-delay: calc(var(--i, 0) * var(--stagger) + 80ms);
 }
 
+/* The LCP element (hero/page headline) rises but never starts transparent, so it paints at first frame. */
+@keyframes enter-rise {
+  from {
+    transform: translateY(var(--rise));
+  }
+}
+
+.enter--lcp {
+  animation-name: enter-rise;
+}
+
 /* ---------- Ambient float ---------- */
 @keyframes float {
   50% {
@@ -55,6 +66,10 @@
 
   .enter {
     animation-name: fade-in;
+  }
+
+  .enter.enter--lcp {
+    animation: none;
   }
 }
 
