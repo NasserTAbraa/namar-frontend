@@ -201,7 +201,8 @@
   },
   "legal": {
     "draftNotice": "Draft: review by a qualified lawyer before publishing.",
-    "updated": "Last updated {date}"
+    "updated": "Last updated {date}",
+    "contents": "On this page"
   },
   "footer": {
     "about": "Recruitment, business consulting and correspondence. Based in Tartous, working internationally.",

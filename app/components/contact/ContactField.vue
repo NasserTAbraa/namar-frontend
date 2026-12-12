@@ -53,6 +53,8 @@ const describedBy = computed(() => [props.hint && `${props.id}-hint`, props.erro
 
 label {
   font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-text);
 }
 
 .field__optional {
@@ -77,9 +79,25 @@ label {
   inline-size: 100%;
   min-block-size: var(--target-min);
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-raised);
+  color: var(--color-text);
+  background: var(--color-raised);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-sm);
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+
+.field :slotted(input:hover),
+.field :slotted(select:hover),
+.field :slotted(textarea:hover) {
+  border-color: var(--color-text-muted);
+}
+
+.field :slotted(input:focus-visible),
+.field :slotted(select:focus-visible),
+.field :slotted(textarea:focus-visible) {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-glow);
 }
 
 .field :slotted(textarea) {
@@ -90,6 +108,6 @@ label {
 .field--invalid :slotted(input),
 .field--invalid :slotted(textarea) {
   border-color: var(--color-error);
-  border-width: 2px;
+  box-shadow: inset 0 0 0 1px var(--color-error);
 }
 </style>

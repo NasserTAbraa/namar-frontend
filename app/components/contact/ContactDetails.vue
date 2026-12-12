@@ -60,8 +60,7 @@ const { contact, social } = useAppConfig()
 .details {
   padding: var(--space-6);
   background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
 }
 
 h2 {
@@ -74,8 +73,14 @@ h2 {
 
 dl {
   display: grid;
-  gap: var(--space-5);
-  margin-block-start: var(--space-6);
+  margin-block-start: var(--space-5);
+}
+
+dl > div {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 dt {

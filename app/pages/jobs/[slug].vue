@@ -84,7 +84,11 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
             {{ $t('jobs.posted', { date: date(current.posted) }) }}<br>
             {{ $t('jobs.closes', { date: date(current.validThrough) }) }}
           </p>
-          <UiButton :to="applyLink">
+          <UiButton
+            :to="applyLink"
+            size="lg"
+            arrow
+          >
             {{ $t('jobs.apply') }}
           </UiButton>
           <p class="apply__alt">
@@ -102,28 +106,44 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
 <style scoped>
 .crumbs {
   margin-block-end: var(--space-5);
+  font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  text-decoration: none;
 }
 
 .crumbs a::before {
   content: '←';
-  display: inline-block;
-  margin-inline-end: var(--space-2);
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .crumbs a:dir(rtl)::before {
   content: '→';
 }
 
+.crumbs a:hover::before {
+  transform: translateX(-3px);
+}
+
+.crumbs a:dir(rtl):hover::before {
+  transform: translateX(3px);
+}
+
 .lead {
-  max-inline-size: 42rem;
-  margin-block-start: var(--space-4);
+  max-inline-size: 46ch;
+  margin-block-start: var(--space-5);
   font-size: var(--text-md);
-  color: var(--color-text-muted);
+  color: var(--color-text-2);
 }
 
 .badge {
-  margin-block-start: var(--space-4);
+  margin-block-start: var(--space-5);
 }
 
 .layout {
@@ -133,13 +153,18 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
 
 @media (min-width: 64rem) {
   .layout {
-    grid-template-columns: 1fr 22rem;
-    gap: var(--space-10);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+
+  .layout > article {
+    grid-column: 1 / span 7;
   }
 
   .apply {
+    grid-column: 9 / span 4;
     position: sticky;
-    inset-block-start: var(--space-6);
+    inset-block-start: calc(var(--header-h) + var(--space-6));
     align-self: start;
   }
 }
@@ -147,17 +172,13 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
 .apply {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-4);
-  padding: var(--space-5);
-  background: var(--color-surface);
+  padding: var(--space-6);
+  background: var(--color-raised);
   border: var(--border-width) solid var(--color-border);
-  border-block-start: 3px solid var(--color-heading);
-  border-radius: var(--radius-md);
-}
-
-.apply__meta {
-  flex-direction: column;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2);
 }
 
 .apply__dates,
@@ -168,5 +189,6 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
 
 .apply__alt {
   font-size: var(--text-sm);
+  text-align: center;
 }
 </style>

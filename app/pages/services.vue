@@ -37,28 +37,46 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
       :id="service.key"
       :key="service.key"
       class="section service"
-      :class="{ 'section--surface': index % 2 === 1 }"
+      :class="{ 'section--tint': index % 2 === 1 }"
       :aria-labelledby="`${service.key}-title`"
     >
       <div class="container service__grid">
-        <header class="service__head">
+        <header
+          v-reveal
+          class="service__head"
+        >
+          <HomeServiceArt
+            :kind="service.key"
+            class="service__art"
+          />
           <h2 :id="`${service.key}-title`">
             {{ service.title }}
           </h2>
           <p class="service__summary">
             {{ service.summary }}
           </p>
-          <UiButton :to="localePath({ path: '/contact', query: { topic: topicFor[service.key] } })">
+          <UiButton
+            :to="localePath({ path: '/contact', query: { topic: topicFor[service.key] } })"
+            arrow
+          >
             {{ $t('services.cta') }}
           </UiButton>
         </header>
 
-        <div class="service__body">
+        <div
+          v-reveal="1"
+          class="service__body"
+        >
           <h3>{{ $t('services.what') }}</h3>
-          <p>{{ service.what }}</p>
+          <p class="service__what">
+            {{ service.what }}
+          </p>
 
           <h3>{{ $t('services.forWho') }}</h3>
-          <ul class="service__list">
+          <ul
+            class="service__list"
+            role="list"
+          >
             <li
               v-for="item in service.forWho"
               :key="item"
@@ -68,11 +86,18 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
           </ul>
 
           <h3>{{ $t('services.process') }}</h3>
-          <ol class="steps">
+          <ol
+            class="steps"
+            role="list"
+          >
             <li
-              v-for="step in service.steps"
+              v-for="(step, i) in service.steps"
               :key="step.title"
             >
+              <span
+                class="steps__num"
+                aria-hidden="true"
+              >{{ i + 1 }}</span>
               <strong>{{ step.title }}</strong>
               <span>{{ step.text }}</span>
             </li>
@@ -80,12 +105,14 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
         </div>
       </div>
     </section>
+
+    <UiCtaBand />
   </div>
 </template>
 
 <style scoped>
 .toc {
-  margin-block-start: var(--space-6);
+  margin-block-start: var(--space-7);
 }
 
 .toc .cluster {
@@ -97,14 +124,24 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
   align-items: center;
   min-block-size: var(--target-min);
   padding-inline: var(--space-4);
-  border: var(--border-width) solid var(--color-border-strong);
+  color: var(--color-text);
+  background: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-1);
   text-decoration: none;
+  font-size: var(--text-sm);
   font-weight: 500;
+  transition: border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
 .toc a:hover {
-  border-color: var(--color-link-hover);
+  border-color: var(--color-border-strong);
+  transform: translateY(calc(var(--lift) * -1));
+}
+
+.service {
+  scroll-margin-block-start: var(--header-h);
 }
 
 .service__grid {
@@ -114,14 +151,19 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
 
 @media (min-width: 64rem) {
   .service__grid {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-10);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
   }
 
   .service__head {
+    grid-column: 1 / span 5;
     position: sticky;
-    inset-block-start: var(--space-6);
+    inset-block-start: calc(var(--header-h) + var(--space-6));
     align-self: start;
+  }
+
+  .service__body {
+    grid-column: 7 / span 6;
   }
 }
 
@@ -132,69 +174,135 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
   gap: var(--space-4);
 }
 
+.service__art {
+  align-self: stretch;
+  block-size: 10rem;
+  margin-block-end: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-1);
+}
+
 .service__summary {
   font-size: var(--text-md);
-  color: var(--color-text-muted);
+  color: var(--color-text-2);
+  margin-block-end: var(--space-2);
 }
 
 .service__body {
   max-inline-size: var(--measure);
 }
 
+.service__body h3 {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .service__body h3:not(:first-child) {
-  margin-block-start: var(--space-7);
+  margin-block-start: var(--space-8);
 }
 
 .service__body h3 + * {
-  margin-block-start: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.service__what {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-text);
 }
 
 .service__list {
-  padding-inline-start: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
 }
 
-.service__list li + li {
-  margin-block-start: var(--space-2);
+/* Check marks drawn in CSS: a rotated L. */
+.service__list li {
+  position: relative;
+  padding-inline-start: var(--space-7);
+}
+
+.service__list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.2em;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-radius: 50%;
+  background: var(--color-glow);
+}
+
+.service__list li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-start: 0.45em;
+  inline-size: 0.4rem;
+  block-size: 0.7rem;
+  border: solid var(--color-link);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .steps {
-  list-style: none;
-  padding: 0;
-  counter-reset: step;
-  border-inline-start: 2px solid var(--color-border);
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Rail joining the step numbers. */
+.steps::before {
+  content: '';
+  position: absolute;
+  inset-block: 1rem;
+  inset-inline-start: 0.95rem;
+  inline-size: 2px;
+  background: linear-gradient(var(--color-graphic), var(--color-warm));
+  opacity: 0.6;
 }
 
 .steps li {
-  counter-increment: step;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  padding-inline-start: var(--space-7);
-  padding-block: var(--space-2) var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-8);
 }
 
-.steps li::before {
-  content: counter(step);
+.steps__num {
   position: absolute;
-  inset-inline-start: calc(-1 * var(--space-4) - 1px);
-  inset-block-start: var(--space-2);
+  inset-inline-start: 0;
+  inset-block-start: 0;
   display: grid;
   place-items: center;
-  inline-size: var(--space-6);
-  block-size: var(--space-6);
+  inline-size: 2rem;
+  block-size: 2rem;
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border-radius: var(--radius-pill);
+  color: var(--color-heading);
+  background: var(--color-raised);
+  border: 2px solid var(--color-graphic);
+  border-radius: 50%;
+}
+
+.steps li:last-child .steps__num {
+  border-color: var(--color-warm);
 }
 
 .steps strong {
   color: var(--color-heading);
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
-.steps span {
-  color: var(--color-text-muted);
+.steps span:not(.steps__num) {
+  color: var(--color-text-2);
 }
 </style>

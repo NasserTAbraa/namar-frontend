@@ -230,6 +230,7 @@ async function onSubmit() {
   padding: var(--space-4) var(--space-5);
   border: 2px solid var(--color-error);
   border-radius: var(--radius-md);
+  background: var(--color-raised);
 }
 
 .summary__title {

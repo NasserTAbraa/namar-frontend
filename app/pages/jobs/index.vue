@@ -48,8 +48,9 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
           class="grid"
         >
           <li
-            v-for="job in results"
+            v-for="(job, i) in results"
             :key="job.path"
+            v-reveal="i % 2"
           >
             <JobCard
               :job="job"
@@ -83,7 +84,7 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
 
 <style scoped>
 .listing {
-  padding-block-start: var(--space-8);
+  padding-block-start: var(--space-7);
 }
 
 .status {
@@ -93,6 +94,7 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
   justify-content: space-between;
   gap: var(--space-3);
   margin-block: var(--space-6) var(--space-5);
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
@@ -102,13 +104,16 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
   background: none;
   border: 0;
   color: var(--color-link);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .grid {
   display: grid;
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--grid-gap);
 }
 
 .grid li {
@@ -119,12 +124,6 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
   flex: 1;
 }
 
-@media (min-width: 48rem) {
-  .grid {
-    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-  }
-}
-
 .empty {
   display: flex;
   flex-direction: column;
@@ -133,10 +132,14 @@ usePageSeo({ title: () => t('jobs.seoTitle'), description: () => t('jobs.seoDesc
   padding: var(--space-8);
   background: var(--color-surface);
   border: var(--border-width) dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
 .empty h2 {
   font-size: var(--text-lg);
+}
+
+.empty p {
+  color: var(--color-text-2);
 }
 </style>

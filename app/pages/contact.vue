@@ -15,7 +15,10 @@ usePageSeo({ title: () => t('contact.seoTitle'), description: () => t('contact.s
       aria-labelledby="form-title"
     >
       <div class="container layout">
-        <div>
+        <div
+          v-reveal
+          class="form-card"
+        >
           <h2
             id="form-title"
             class="form-title"
@@ -24,7 +27,7 @@ usePageSeo({ title: () => t('contact.seoTitle'), description: () => t('contact.s
           </h2>
           <ContactForm />
         </div>
-        <ContactDetails />
+        <ContactDetails v-reveal="1" />
       </div>
     </section>
   </div>
@@ -33,14 +36,33 @@ usePageSeo({ title: () => t('contact.seoTitle'), description: () => t('contact.s
 <style scoped>
 .layout {
   display: grid;
-  gap: var(--space-9);
+  gap: var(--space-8);
 }
 
 @media (min-width: 64rem) {
   .layout {
-    grid-template-columns: 7fr 4fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
     align-items: start;
   }
+
+  .layout > :first-child {
+    grid-column: 1 / span 7;
+  }
+
+  .layout > :last-child {
+    grid-column: 9 / span 4;
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--space-6));
+  }
+}
+
+.form-card {
+  padding: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  background: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2);
 }
 
 .form-title {
