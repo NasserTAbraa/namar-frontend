@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{S as e,at as t,ft as n,h as r,i,lt as a,w as o}from"#entry";function s(n){let r=a({});return t(()=>{let t=o().$nuxtSiteConfig.get(e({resolveRefs:!0},n));r&&t&&Object.assign(r,t)}),delete r._priority,r}function c(e){let{t}=i(),a=`${s().url}/og-image.png`;r({title:()=>n(e.title),description:()=>n(e.description),ogTitle:()=>n(e.title),ogDescription:()=>n(e.description),ogType:e.type??`website`,ogImage:a,ogImageWidth:1200,ogImageHeight:630,ogImageAlt:()=>t(`meta.siteName`),twitterCard:`summary_large_image`})}export{c as t};

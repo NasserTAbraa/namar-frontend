@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{o as e}from"./C66qg43_.js";function t(){let t=e()===`ar`?`ar-SY-u-nu-latn`:`en-GB`;function n(e){return new Intl.DateTimeFormat(t,{dateStyle:`long`,timeZone:`UTC`}).format(new Date(`${e}T00:00:00Z`))}function r(e){return new Intl.NumberFormat(t).format(e)}return{date:n,number:r}}export{t};

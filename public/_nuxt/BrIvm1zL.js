@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{R as e,Z as t,r as n}from"#entry";import{t as r}from"./C_GdaSBu.js";var i={};function a(n,i){return t(),e(r,{page:`privacy`})}var o=n(i,[[`render`,a]]);export{o as default};

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://namar-consulting.com/en</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/about</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/about" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en/about" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/about" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/contact</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/contact" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en/contact" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/contact" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/jobs" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en/jobs" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/jobs" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/privacy</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/privacy" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en/privacy" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/privacy" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/services</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/services" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en/services" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/services" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/terms</loc>
+        <xhtml:link rel="alternate" hreflang="ar-SY" href="https://namar-consulting.com/terms" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://namar-consulting.com/en/terms" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://namar-consulting.com/terms" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs/customer-support-agent</loc>
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/customer-support-agent" hreflang="x-default" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/customer-support-agent" hreflang="ar-SY" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/en/jobs/customer-support-agent" hreflang="en" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs/hr-coordinator</loc>
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/en/jobs/hr-coordinator" hreflang="en" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/hr-coordinator" hreflang="x-default" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/hr-coordinator" hreflang="ar-SY" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs/recruitment-intern</loc>
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/en/jobs/recruitment-intern" hreflang="en" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/recruitment-intern" hreflang="x-default" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/recruitment-intern" hreflang="ar-SY" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs/sales-manager</loc>
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/sales-manager" hreflang="x-default" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/sales-manager" hreflang="ar-SY" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/en/jobs/sales-manager" hreflang="en" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs/senior-accountant</loc>
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/senior-accountant" hreflang="x-default" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/senior-accountant" hreflang="ar-SY" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/en/jobs/senior-accountant" hreflang="en" />
+    </url>
+    <url>
+        <loc>https://namar-consulting.com/en/jobs/site-engineer</loc>
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/site-engineer" hreflang="x-default" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/jobs/site-engineer" hreflang="ar-SY" />
+        <xhtml:link rel="alternate" href="https://namar-consulting.com/en/jobs/site-engineer" hreflang="en" />
+    </url>
+</urlset>
+<!-- XML Sitemap generated by @nuxtjs/sitemap v9.4.0 at 2026-12-12T08:17:06.237Z -->

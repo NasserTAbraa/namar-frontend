@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+function e(e,t=fetch){return{async send(n,{subject:r}){if(!e)throw Error(`Web3Forms access key is not configured`);let i=await t(`https://api.web3forms.com/submit`,{method:`POST`,headers:{"Content-Type":`application/json`,Accept:`application/json`},body:JSON.stringify({access_key:e,subject:r,from_name:`Namar website`,replyto:n.email,...n})}),a=await i.json().catch(()=>({success:!1}));if(!i.ok||!a.success)throw Error(`Web3Forms rejected the message (${i.status})`)}}}function t(e,t,n){return`mailto:${e}?subject=${encodeURIComponent(t)}&body=${encodeURIComponent(n)}`}function n(e,n){return{async send(r,{subject:i}){let a=[`${r.name} <${r.email}>`,r.phone,r.company].filter(Boolean);n(t(e,i,[r.message,``,...a].join(`
+`)))}}}export{n,e as r,t};

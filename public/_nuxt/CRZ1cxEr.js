@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{$ as e,B as t,L as n,U as r,Z as i,r as a}from"#entry";import{i as o,r as s,t as c}from"./Ck3RP5iV.js";var l={},u={class:`layout`},d={id:`main`,tabindex:`-1`};function f(a,l){return i(),t(`div`,u,[r(o),r(s),n(`main`,d,[e(a.$slots,`default`,{},void 0,!0)]),r(c)])}var p=a(l,[[`render`,f],[`__scopeId`,`data-v-a2e4479e`]]);export{p as default};
