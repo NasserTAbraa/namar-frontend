@@ -1,0 +1,34 @@
+# Home page content blocks. Review before launch. [ARABIC COPY: native review needed]
+clients:
+  # [PLACEHOLDER] No client logos yet. Replace names with real logos (SVG in public/clients/) once clients agree.
+  placeholder: true
+  names: [شعار عميل, شعار عميل, شعار عميل, شعار عميل, شعار عميل, شعار عميل, شعار عميل, شعار عميل]
+stats:
+  # [PLACEHOLDER] Sample figures. Replace with real, verifiable numbers or remove the strip.
+  placeholder: true
+  items:
+    - value: 120
+      suffix: '+'
+      label: مرشّحاً تم توظيفهم
+    - value: 40
+      suffix: '+'
+      label: شركة عميلة
+    - value: 2
+      label: لغتا عمل
+    - value: 48
+      suffix: 'س'
+      label: حتى أول رد
+faq:
+  # [PLACEHOLDER COPY] Drafted answers. Confirm terms, fees and timelines before launch.
+  - question: كم يستغرق شغل الوظيفة؟
+    answer: تصل معظم الوظائف إلى قائمة مختصرة خلال أسبوعين إلى أربعة أسابيع. قد تستغرق الوظائف القيادية أو التخصصية وقتاً أطول، ونتفق على الجدول الزمني في أول اتصال.
+  - question: كيف تُحتسب الرسوم؟
+    answer: يدفع صاحب العمل رسماً عند توظيف المرشّح، ونؤكد قيمة الرسم كتابياً قبل بدء البحث. لا يدفع المرشحون لنا شيئاً.
+  - question: هل توظّفون لشركات خارج سوريا؟
+    answer: نعم. نعمل مع أصحاب عمل دوليين يوظّفون كفاءات سورية في الموقع أو عن بُعد، ومع شركات سورية توظّف من الخارج.
+  - question: أبحث عن عمل، كيف أتقدّم؟
+    answer: تقدّم إلى إحدى الوظائف المتاحة في صفحة الوظائف، أو أرسل سيرتك الذاتية عبر نموذج التواصل، ونحتفظ بها للوظائف المناسبة مستقبلاً.
+  - question: كيف تبدو الاستشارة؟
+    answer: تبدأ باجتماع للتعرّف على وضعكم الحالي، وتنتهي بخطة مكتوبة قصيرة قابلة للتنفيذ. جلسات المتابعة اختيارية.
+  - question: بأي لغات تكتبون؟
+    answer: نكتب المراسلات التجارية بالعربية والإنجليزية، ونترجم بينهما.

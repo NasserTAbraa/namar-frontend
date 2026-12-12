@@ -7,3 +7,6 @@ items:
   - name: Candidate name
     role: Role, company
     quote: A short quote from a placed candidate goes here, describing their experience.
+  - name: Client name
+    role: Role, company
+    quote: A second client quote goes here, ideally about consulting or correspondence work.

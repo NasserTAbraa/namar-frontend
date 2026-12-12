@@ -44,18 +44,27 @@ function salaryText(job: Pick<JobSummary, 'salary'>) {
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  font-size: var(--text-sm);
+  gap: var(--space-2);
+  font-size: var(--text-xs);
 }
 
+/* Each fact is a quiet chip; the term stays available to assistive tech. */
 .meta div {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-2);
 }
 
 .meta dt {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .meta dd {
@@ -64,6 +73,10 @@ function salaryText(job: Pick<JobSummary, 'salary'>) {
 }
 
 .meta__salary {
-  justify-content: flex-end;
+  background: var(--color-warm-soft);
+}
+
+.meta__salary dd {
+  color: var(--color-warm-ink);
 }
 </style>

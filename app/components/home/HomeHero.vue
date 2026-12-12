@@ -174,13 +174,13 @@ const localePath = useLocalePath()
 
 @media (min-width: 64rem) {
   .hero {
-    padding-block: var(--space-6) var(--space-section);
+    padding-block: var(--space-6) var(--space-section-half);
   }
 
   .hero__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--grid-gap);
-    min-block-size: min(calc(100svh - var(--header-h) - var(--space-9)), 42rem);
+    min-block-size: min(calc(100svh - var(--header-h) - var(--space-10) - var(--space-9)), 38rem);
   }
 
   .hero__copy {

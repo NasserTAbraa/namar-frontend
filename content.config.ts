@@ -57,6 +57,23 @@ const aboutSchema = z.object({
   approach: z.string(),
 })
 
+/** Home page blocks that are content, not UI chrome. Placeholder parts render a visible badge. */
+const homeSchema = z.object({
+  clients: z.object({
+    placeholder: z.boolean(),
+    names: z.array(z.string()).min(4),
+  }),
+  stats: z.object({
+    placeholder: z.boolean(),
+    items: z.array(z.object({
+      value: z.number().nonnegative(),
+      suffix: z.string().default(''),
+      label: z.string(),
+    })).length(4),
+  }),
+  faq: z.array(z.object({ question: z.string(), answer: z.string() })).min(1),
+})
+
 const legalSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -90,6 +107,11 @@ function localized() {
       type: 'data',
       source: `${locale}/about.yml`,
       schema: aboutSchema,
+    })],
+    [`home_${locale}`, defineCollection({
+      type: 'data',
+      source: `${locale}/home.yml`,
+      schema: homeSchema,
     })],
     [`legal_${locale}`, defineCollection({
       type: 'page',

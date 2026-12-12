@@ -11,9 +11,7 @@ const legal = ['privacy', 'terms'] as const
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <SiteLogo
-          class="footer__logo"
-        />
+        <span class="footer__logo"><SiteLogo /></span>
         <p>{{ $t('footer.about') }}</p>
       </div>
 
@@ -78,7 +76,6 @@ const legal = ['privacy', 'terms'] as const
         <UiPlaceholderBadge
           v-if="contact.placeholder"
           class="footer__badge"
-          tone="band"
         />
       </div>
     </div>
@@ -106,19 +103,19 @@ const legal = ['privacy', 'terms'] as const
 
 <style scoped>
 .footer {
-  background: var(--band-bg);
-  color: var(--band-muted);
   padding-block: var(--space-10) var(--space-6);
   font-size: var(--text-sm);
+  color: var(--color-text-2);
+  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 .footer a {
-  color: var(--band-text);
+  color: var(--color-text);
   text-decoration: none;
 }
 
 .footer a:hover {
-  color: var(--band-link);
+  color: var(--color-link);
   text-decoration: underline;
 }
 
@@ -129,32 +126,50 @@ const legal = ['privacy', 'terms'] as const
 
 @media (min-width: 48rem) {
   .footer__grid {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+
+  .footer__brand {
+    grid-column: 1 / span 6;
+  }
+
+  .footer__grid > :nth-child(2) {
+    grid-column: 7 / span 3;
+  }
+
+  .footer__grid > :nth-child(3) {
+    grid-column: 10 / span 3;
   }
 }
 
 .footer__brand p {
-  max-inline-size: 28rem;
-  margin-block-start: var(--space-4);
+  max-inline-size: 30ch;
+  margin-block-start: var(--space-5);
+  font-size: var(--text-base);
 }
 
 .footer__logo {
-  block-size: 3.5rem;
+  display: block;
+  block-size: 3.25rem;
 }
 
 .footer__title {
+  font-family: var(--font-body);
   font-size: var(--text-sm);
-  color: var(--band-text);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
   margin-block-end: var(--space-3);
 }
 
 .footer__list li + li {
-  margin-block-start: var(--space-2);
+  margin-block-start: var(--space-1);
 }
 
 .footer__list a {
   display: inline-block;
-  padding-block: var(--space-1);
+  padding-block: var(--space-2);
 }
 
 .footer__badge {
@@ -164,11 +179,22 @@ const legal = ['privacy', 'terms'] as const
 .footer__base {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-block-start: var(--space-10);
+  position: relative;
+  margin-block-start: var(--space-9);
   padding-block-start: var(--space-5);
-  border-block-start: var(--border-width) solid var(--band-border);
+  color: var(--color-text-muted);
+}
+
+/* Hairline aligned to the content edges, not the container's gutters. */
+.footer__base::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--gutter);
+  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 .footer__base .cluster {
@@ -178,5 +204,6 @@ const legal = ['privacy', 'terms'] as const
 .footer__base a {
   display: inline-block;
   padding-block: var(--space-2);
+  color: var(--color-text-2);
 }
 </style>

@@ -44,52 +44,13 @@
     "heroLead": "Namar connects companies with proven candidates, and backs them with business consulting and correspondence.",
     "heroPrimary": "Hire talent",
     "heroSecondary": "Find a job",
-    "sideEmployers": "For companies",
-    "sideCandidates": "For candidates",
-    "howTitle": "How it works",
-    "howLead": "Two sides, one process. We do the legwork in the middle.",
-    "employersTitle": "If you're hiring",
-    "employersSteps": [
-      {
-        "title": "Tell us about the role",
-        "text": "One call to agree what the job needs and what good looks like."
-      },
-      {
-        "title": "Meet a short list",
-        "text": "We screen the market and send you three to five strong candidates."
-      },
-      {
-        "title": "Hire with confidence",
-        "text": "We help with the offer and check in after the first months."
-      }
-    ],
-    "employersCta": "Start hiring",
-    "candidatesTitle": "If you're looking for work",
-    "candidatesSteps": [
-      {
-        "title": "Find a role",
-        "text": "Browse current vacancies or send us your CV for future roles."
-      },
-      {
-        "title": "Talk to us",
-        "text": "We get to know your skills and what you want next."
-      },
-      {
-        "title": "Get introduced",
-        "text": "We put you forward only for roles that fit."
-      }
-    ],
-    "candidatesCta": "See open jobs",
-    "servicesTitle": "What we do",
-    "servicesLead": "Three services, one aim: help businesses run on the right people and clear communication.",
-    "servicesLink": "Read about our services",
+    "servicesTitle": "Three services, one standard",
+    "servicesLead": "Hiring, advice and correspondence, each done carefully and each better together.",
     "jobsTitle": "Open jobs",
-    "jobsLead": "A selection of current vacancies.",
+    "jobsLead": "A selection of current vacancies with our client companies.",
     "jobsLink": "See all jobs",
-    "trustTitle": "What clients say",
-    "ctaTitle": "Tell us who you're looking for.",
-    "ctaText": "Describe the role in a few lines. We'll reply within two working days.",
-    "ctaButton": "Contact us",
+    "ctaTitle": "Tell us who you’re looking for.",
+    "ctaText": "Describe the role in a few lines. We’ll reply within two working days.",
     "heroTrust": "Based in Tartous, Syria. Hiring locally and internationally.",
     "heroVisual": {
       "label": "Illustration: a candidate profile linked to a job opening, marked as matched.",
@@ -104,7 +65,25 @@
       ],
       "matched": "Matched",
       "next": "Interview booked"
-    }
+    },
+    "clientsTitle": "Companies we work with",
+    "serviceLink": "How it works",
+    "candidatesTile": {
+      "title": "Looking for your next role?",
+      "text": "Browse open jobs or send us your CV. We only put you forward for roles that fit.",
+      "cta": "See open jobs"
+    },
+    "statsTitle": "Namar in numbers",
+    "processTitle": "How hiring with Namar works",
+    "processLead": "Four steps from the first call to a signed offer. You make every decision; we do the legwork.",
+    "processCta": "Start hiring",
+    "testimonialsTitle": "What clients say",
+    "testimonialsLead": "Employers and candidates on working with Namar.",
+    "faqTitle": "Common questions",
+    "faqLead": "Can’t find your answer here? Ask us directly and we’ll reply within two working days.",
+    "faqCta": "Ask a question",
+    "ctaPrimary": "Hire talent",
+    "ctaSecondary": "Send your CV"
   },
   "services": {
     "seoTitle": "Our services",

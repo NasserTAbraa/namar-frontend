@@ -1,12 +1,5 @@
-<script setup lang="ts">
-withDefaults(defineProps<{ tone?: 'default' | 'band' }>(), { tone: 'default' })
-</script>
-
 <template>
-  <p
-    class="badge"
-    :class="`badge--${tone}`"
-  >
+  <p class="badge">
     <svg
       viewBox="0 0 16 16"
       width="14"
@@ -26,22 +19,18 @@ withDefaults(defineProps<{ tone?: 'default' | 'band' }>(), { tone: 'default' })
 </template>
 
 <style scoped>
+/* Inherits text colour, so it stays legible on paper, mist, the ink band and the CTA card. */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  inline-size: fit-content;
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
+  color: var(--color-text-2);
   border-radius: var(--radius-pill);
-  background: var(--color-placeholder-bg);
-  color: var(--color-placeholder-text);
-  border: var(--border-width) dashed currentColor;
-}
-
-.badge--band {
-  background: transparent;
-  color: var(--band-link);
+  border: var(--border-width) dashed var(--color-border-strong);
 }
 </style>

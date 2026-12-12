@@ -1,5 +1,5 @@
-/** Single-file content for the page locale: team, testimonials or the About page copy. */
-export function useSiteContent<K extends 'team' | 'testimonials' | 'about'>(kind: K) {
+/** Single-file content for the page locale: team, testimonials, Home blocks or the About page copy. */
+export function useSiteContent<K extends 'team' | 'testimonials' | 'about' | 'home'>(kind: K) {
   const locale = useContentLocale()
   return useAsyncData(
     `${kind}-${locale}`,

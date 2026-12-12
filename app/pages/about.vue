@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const localePath = useLocalePath()
 const { data: team } = await useSiteContent('team')
 const { data: about } = await useSiteContent('about')
 
@@ -137,12 +136,7 @@ function initials(name: string) {
       </div>
     </section>
 
-    <UiCtaBand
-      :title="$t('home.ctaTitle')"
-      :text="$t('home.ctaText')"
-      :action="$t('home.ctaButton')"
-      :to="localePath('/contact')"
-    />
+    <UiCtaBand />
   </div>
 </template>
 

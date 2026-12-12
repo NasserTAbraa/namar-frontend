@@ -3,6 +3,7 @@ const FEATURED_COUNT = 3
 
 const localePath = useLocalePath()
 const { data: jobs } = await useJobs()
+
 const featured = computed(() => {
   const picked = jobs.value.filter(job => job.featured)
   return (picked.length > 0 ? picked : jobs.value).slice(0, FEATURED_COUNT)
@@ -15,28 +16,35 @@ const featured = computed(() => {
     class="section"
     aria-labelledby="featured-title"
   >
-    <div class="container">
+    <div class="container grid">
       <div class="head">
-        <div class="section-head">
+        <div
+          v-reveal
+          class="section-head"
+        >
           <h2 id="featured-title">
             {{ $t('home.jobsTitle') }}
           </h2>
           <p>{{ $t('home.jobsLead') }}</p>
         </div>
-        <NuxtLink
+        <UiButton
+          v-reveal="1"
           :to="localePath('/jobs')"
-          class="head__link"
+          variant="secondary"
+          arrow
         >
           {{ $t('home.jobsLink') }}
-        </NuxtLink>
+        </UiButton>
       </div>
+
       <ul
         role="list"
-        class="grid"
+        class="list"
       >
         <li
-          v-for="job in featured"
+          v-for="(job, i) in featured"
           :key="job.path"
+          v-reveal="i"
         >
           <JobCard :job="job" />
         </li>
@@ -46,40 +54,33 @@ const featured = computed(() => {
 </template>
 
 <style scoped>
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-block-end: var(--space-8);
+.head,
+.list {
+  grid-column: 1 / -1;
 }
 
 .head .section-head {
-  margin-block-end: 0;
+  margin-block-end: var(--space-6);
 }
 
-.head__link {
-  font-weight: 600;
-  padding-block: var(--space-2);
-}
-
-.grid {
+.list {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
 }
 
-.grid li {
-  display: flex;
-}
+/* Asymmetric: a sticky heading column beside the list. */
+@media (min-width: 64rem) {
+  .head {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--space-6));
+  }
 
-.grid li > * {
-  flex: 1;
-}
-
-@media (min-width: 48rem) {
-  .grid {
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  .list {
+    grid-column: 6 / span 7;
+    margin-block-start: 0;
   }
 }
 </style>

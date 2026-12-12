@@ -97,6 +97,7 @@
   --band-link: var(--c-band-link);
   --band-graphic: var(--c-electric);
   --band-warm: var(--c-amber);
+  --band-glow: color-mix(in srgb, var(--c-electric) 22%, transparent);
 
   /* The contained CTA card: the page's largest blue moment */
   --cta-bg: var(--c-navy);
@@ -166,6 +167,8 @@
     0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent),
     0 16px 32px -12px color-mix(in srgb, var(--color-shadow) 18%, transparent),
     0 40px 80px -32px color-mix(in srgb, var(--color-shadow-tint) 30%, transparent);
+
+  --drop-shadow: drop-shadow(0 8px 14px color-mix(in srgb, var(--color-shadow) 12%, transparent));
 
   /* ---------- Motion (docs/design-brief-v2.md §5) ---------- */
   --dur-1: 150ms; /* micro */

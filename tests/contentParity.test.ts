@@ -31,7 +31,7 @@ describe.each(['jobs', 'services'])('content/%s', (kind) => {
 })
 
 describe('single-file content', () => {
-  it.each(['about.yml', 'team.yml', 'testimonials.yml'])('%s exists in every language', (file) => {
+  it.each(['about.yml', 'home.yml', 'team.yml', 'testimonials.yml'])('%s exists in every language', (file) => {
     for (const locale of LOCALES) expect(readdirSync(join(root, 'content', locale))).toContain(file)
   })
 })
