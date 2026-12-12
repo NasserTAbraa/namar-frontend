@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^22.22.3 || >=24.15.0"
+    "node": "^22.20.0 || >=24.15.0"
   },
   "scripts": {
     "dev": "nuxt dev",
@@ -13,12 +13,14 @@
     "generate": "nuxt generate",
     "preview": "node deploy/server.cjs .output/public",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-logical.mjs",
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "brand": "node scripts/build-brand-assets.mjs",
-    "check:colors": "node scripts/check-hardcoded-colors.mjs"
+    "check:colors": "node scripts/check-hardcoded-colors.mjs",
+    "check:logical": "node scripts/check-logical.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
@@ -35,6 +37,7 @@
     "@nuxt/eslint": "^1.17.0",
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
+    "playwright-core": "^1.66.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
