@@ -233,3 +233,13 @@ Navy coverage on Home is the primary buttons plus the CTA card, about 6–8% of 
 4. **Home sections 2–10 and motion.** Commit per group.
 5. **Remaining pages** restyled onto the new system. Commit.
 6. **Full gates, review pass, fixes.** Commit. Then report.
+
+## 10. Deviations from this brief (recorded after the review pass)
+
+| Brief said | Built | Why |
+|---|---|---|
+| Services page: intro → detail bento → process band → CTA | Intro with jump-link pills, then one section per service (alternating paper and mist), each with its own process steps, then the CTA card | Each service has a different 4-step process; a single shared band would repeat the recruitment steps that Home already shows. Each page keeps at most one dark band (Home: process, About: mission). |
+| Contact: 5/7 split, details then form | Form first in 7 columns, details sticky in columns 9–12 | The form is the page's task, so it leads in reading order and on mobile. The details stay one glance away. |
+| Focus: 2px **electric** outline | 2px **link blue** (`#0b5cc2`) outline, 3px offset | Electric `#168cff` is only 3.1:1 on paper and drops below 3:1 on mist, which fails WCAG 2.2 focus contrast. Link blue is 5.5:1 or better on every light surface. |
+| `content/*/clients.yml` and `content/*/stats.yml` | One `content/*/home.yml` holding `clients`, `stats` and `faq`, each with its own `placeholder` flag | One file per page's content blocks; the schema validates all three. |
+| Card hover: shadow "steps up" by transition | Every shadow step fades a pseudo-element's opacity; colour and border changes are instant | Keeps the "transform and opacity only" rule without exceptions beyond the two ambient loops. |

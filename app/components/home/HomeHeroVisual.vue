@@ -1,8 +1,3 @@
-<script setup lang="ts">
-const { tm, rt } = useI18n()
-const tags = computed(() => (tm('home.heroVisual.jobTags') as unknown[]).map(tag => rt(tag as Parameters<typeof rt>[0])))
-</script>
-
 <template>
   <!--
     Illustrative UI, not data: the logo's swoosh becomes an arc that links a candidate to a role,
@@ -44,7 +39,7 @@ const tags = computed(() => (tm('home.heroVisual.jobTags') as unknown[]).map(tag
     </svg>
 
     <svg
-      class="stage__arc enter"
+      class="stage__arc enter mirror-rtl"
       viewBox="0 0 560 460"
       aria-hidden="true"
       style="--i: 4"
@@ -164,11 +159,8 @@ const tags = computed(() => (tm('home.heroVisual.jobTags') as unknown[]).map(tag
           </span>
         </div>
         <span class="tags">
-          <span
-            v-for="tag in tags"
-            :key="tag"
-            class="tag"
-          >{{ tag }}</span>
+          <span class="tag">{{ $t('home.heroVisual.jobTag1') }}</span>
+          <span class="tag">{{ $t('home.heroVisual.jobTag2') }}</span>
         </span>
       </div>
     </div>
@@ -220,11 +212,6 @@ const tags = computed(() => (tm('home.heroVisual.jobTags') as unknown[]).map(tag
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-}
-
-/* The arc runs from the inline-start card to the inline-end card, so it mirrors in RTL. */
-.stage__arc:dir(rtl) {
-  scale: -1 1;
 }
 
 .arc-a {
@@ -378,8 +365,8 @@ const tags = computed(() => (tm('home.heroVisual.jobTags') as unknown[]).map(tag
 
 .chip {
   position: absolute;
-  inset-block-start: 84%;
-  inset-inline-start: 6%;
+  inset-block-start: 82%;
+  inset-inline-start: 30%;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -413,11 +400,11 @@ const tags = computed(() => (tm('home.heroVisual.jobTags') as unknown[]).map(tag
 /* Ambient motion: gentle float, plus scroll parallax where scroll-driven animations exist. */
 @media (prefers-reduced-motion: no-preference) {
   .card__float {
-    animation: float 6s var(--ease-in-out) infinite;
+    animation: float var(--loop-float) var(--ease-in-out) infinite;
   }
 
   .card--job .card__float {
-    animation-delay: -3s;
+    animation-delay: calc(var(--loop-float) / -2);
   }
 
   @supports (animation-timeline: scroll()) {

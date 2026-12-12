@@ -147,7 +147,6 @@ select {
   background: var(--color-raised);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
 input:hover,

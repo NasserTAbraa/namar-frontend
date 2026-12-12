@@ -16,7 +16,7 @@ onMounted(() => {
   const io = new IntersectionObserver(([entry]) => {
     if (!entry?.isIntersecting) return
     io.disconnect()
-    const duration = 600
+    const duration = Number.parseFloat(getComputedStyle(el.value!).getPropertyValue('--dur-4')) || 600
     const start = performance.now()
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)

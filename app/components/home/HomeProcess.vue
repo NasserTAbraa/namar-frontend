@@ -197,4 +197,11 @@ const steps = computed(() => services.value.find(s => s.key === 'recruitment')?.
     inset-block-start: calc(-1 * var(--space-8));
   }
 }
+
+/* Reduced motion: the rail is simply shown in full (overrides both orientations above). */
+@media (prefers-reduced-motion: reduce) {
+  .motion .timeline:not(.is-in)::before {
+    transform: none;
+  }
+}
 </style>

@@ -59,12 +59,10 @@
       "match": "86% role match",
       "jobTitle": "Operations manager",
       "jobMeta": "Tartous, full time",
-      "jobTags": [
-        "Logistics",
-        "Hybrid"
-      ],
       "matched": "Matched",
-      "next": "Interview booked"
+      "next": "Interview booked",
+      "jobTag1": "Logistics",
+      "jobTag2": "Hybrid"
     },
     "clientsTitle": "Companies we work with",
     "serviceLink": "How it works",

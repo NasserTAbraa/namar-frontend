@@ -128,11 +128,11 @@ const mailto = computed(() => buildMailtoUrl(contact.email, t('jobs.applySubject
 }
 
 .crumbs a:hover::before {
-  transform: translateX(-3px);
+  transform: translateX(calc(var(--nudge) * -1));
 }
 
 .crumbs a:dir(rtl):hover::before {
-  transform: translateX(3px);
+  transform: translateX(var(--nudge));
 }
 
 .lead {

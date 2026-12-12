@@ -2,7 +2,7 @@
 const localePath = useLocalePath()
 const { data: services } = await useServices()
 const byKey = computed(() => Object.fromEntries(services.value.map(s => [s.key, s])))
-const tiles = ['recruitment', 'consulting', 'correspondence'] as const
+const tiles = SERVICE_KEYS
 </script>
 
 <template>
@@ -61,6 +61,7 @@ const tiles = ['recruitment', 'consulting', 'correspondence'] as const
                 >
                   {{ $t('home.serviceLink') }}
                   <svg
+                    class="mirror-rtl"
                     viewBox="0 0 20 20"
                     width="16"
                     height="16"
@@ -103,6 +104,7 @@ const tiles = ['recruitment', 'consulting', 'correspondence'] as const
             >
               {{ $t('home.candidatesTile.cta') }}
               <svg
+                class="mirror-rtl"
                 viewBox="0 0 20 20"
                 width="16"
                 height="16"
@@ -197,19 +199,12 @@ const tiles = ['recruitment', 'consulting', 'correspondence'] as const
 
 .tile:hover,
 .tile:focus-within {
-  --ty: -4px;
+  --ty: calc(var(--lift-card) * -1);
 }
 
 .tile:hover::after,
 .tile:focus-within::after {
   opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile:hover,
-  .tile:focus-within {
-    --ty: 0;
-  }
 }
 
 .tile__art {
@@ -276,12 +271,8 @@ const tiles = ['recruitment', 'consulting', 'correspondence'] as const
   transition: transform var(--dur-2) var(--ease-out);
 }
 
-.tile__more svg:dir(rtl) {
-  scale: -1 1;
-}
-
 .tile:hover .tile__more svg {
-  transform: translateX(3px);
+  transform: translateX(var(--nudge));
 }
 
 /* Candidates: the warm tile, laid out as a wide band on desktop. */

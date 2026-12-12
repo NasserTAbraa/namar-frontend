@@ -79,6 +79,11 @@
   mix-blend-mode: overlay;
 }
 
+/* Directional graphics (arrows, arcs, quote marks) flip in RTL. Never use on text. */
+.mirror-rtl:dir(rtl) {
+  scale: -1 1;
+}
+
 .cluster {
   display: flex;
   flex-wrap: wrap;

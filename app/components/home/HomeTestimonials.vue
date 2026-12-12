@@ -36,7 +36,7 @@ const items = computed(() => testimonials.value?.items.filter(item => item.quote
         >
           <figure class="quote">
             <svg
-              class="quote__mark"
+              class="quote__mark mirror-rtl"
               viewBox="0 0 40 32"
               aria-hidden="true"
             ><path d="M0 32V19C0 8 6 1.5 16 0l2 4.5C12 6.5 9.5 10 9.5 15H17v17Zm23 0V19C23 8 29 1.5 39 0l1 4.5C35 6.5 32.5 10 32.5 15H40v17Z" /></svg>
@@ -114,10 +114,6 @@ const items = computed(() => testimonials.value?.items.filter(item => item.quote
 .quote__mark {
   inline-size: 2rem;
   fill: var(--color-graphic);
-}
-
-.quote__mark:dir(rtl) {
-  scale: -1 1;
 }
 
 .quote__text {

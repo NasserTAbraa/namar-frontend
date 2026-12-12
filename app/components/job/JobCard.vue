@@ -71,7 +71,7 @@ const heading = computed(() => `h${props.headingLevel ?? 3}`)
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-1);
-  transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .job > :not(.job__icon) {
@@ -92,7 +92,7 @@ const heading = computed(() => `h${props.headingLevel ?? 3}`)
 .job:hover,
 .job:focus-within {
   border-color: var(--color-border-strong);
-  transform: translateY(calc(var(--lift) * -1));
+  transform: translateY(calc(var(--lift-card) * -1));
 }
 
 .job:hover::after,

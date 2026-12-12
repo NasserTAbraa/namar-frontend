@@ -21,7 +21,7 @@ const localePath = useLocalePath()
         >
           <span class="cta__glow" />
           <svg
-            class="cta__arc"
+            class="cta__arc mirror-rtl"
             viewBox="0 0 600 300"
             preserveAspectRatio="none"
           >
@@ -108,10 +108,6 @@ const localePath = useLocalePath()
   stroke: var(--cta-text);
   stroke-width: 2;
   opacity: 0.16;
-}
-
-.cta__arc:dir(rtl) {
-  scale: -1 1;
 }
 
 .cta__arc--thin {

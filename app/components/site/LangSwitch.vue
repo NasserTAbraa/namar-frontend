@@ -41,7 +41,6 @@ const target = computed(() => (locale.value === 'ar' ? 'en' : 'ar'))
   text-decoration: none;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
 }
 
 .lang:hover {

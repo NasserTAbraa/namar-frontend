@@ -16,7 +16,7 @@ useHead({
     <div class="container error">
       <!-- An arc that doesn't connect: the brand line, broken. -->
       <svg
-        class="error__art enter"
+        class="error__art enter mirror-rtl"
         viewBox="0 0 320 120"
         aria-hidden="true"
       >
@@ -84,10 +84,6 @@ useHead({
 .error__art {
   inline-size: min(20rem, 80%);
   margin-block-end: var(--space-5);
-}
-
-.error__art:dir(rtl) {
-  scale: -1 1;
 }
 
 .error__arc {

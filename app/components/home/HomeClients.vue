@@ -123,7 +123,7 @@ const clients = computed(() => home.value?.clients)
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee__track {
-    animation: marquee 40s linear infinite;
+    animation: marquee var(--loop-marquee) linear infinite;
   }
 
   .marquee:hover .marquee__track,

@@ -1,5 +1,6 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 import { JOB_DEPARTMENTS, JOB_TYPES } from './app/utils/jobFilter'
+import { SERVICE_KEYS } from './app/utils/services'
 
 /**
  * Content model. Every collection exists once per locale (content/ar, content/en).
@@ -31,7 +32,7 @@ export const jobSchema = z.object({
 })
 
 const serviceSchema = z.object({
-  key: z.enum(['recruitment', 'consulting', 'correspondence']),
+  key: z.enum(SERVICE_KEYS),
   order: z.number(),
   title: z.string(),
   summary: z.string(),
@@ -71,7 +72,10 @@ const homeSchema = z.object({
       label: z.string(),
     })).length(4),
   }),
-  faq: z.array(z.object({ question: z.string(), answer: z.string() })).min(1),
+  faq: z.object({
+    placeholder: z.boolean(),
+    items: z.array(z.object({ question: z.string(), answer: z.string() })).min(1),
+  }),
 })
 
 const legalSchema = z.object({

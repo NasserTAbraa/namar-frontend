@@ -10,7 +10,7 @@ defineProps<{ title: string, lead?: string }>()
     >
       <span class="intro__glow" />
       <svg
-        class="intro__arc"
+        class="intro__arc mirror-rtl"
         viewBox="0 0 600 200"
         preserveAspectRatio="none"
       ><path d="M0 190 C 200 200, 400 120, 600 10" /></svg>
@@ -69,10 +69,6 @@ defineProps<{ title: string, lead?: string }>()
   stroke: var(--color-graphic);
   stroke-width: 2;
   opacity: 0.35;
-}
-
-.intro__arc:dir(rtl) {
-  scale: -1 1;
 }
 
 .intro__title {

@@ -25,7 +25,7 @@ const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.si
     <slot />
     <svg
       v-if="arrow"
-      class="btn__arrow"
+      class="btn__arrow mirror-rtl"
       viewBox="0 0 20 20"
       width="18"
       height="18"
@@ -66,11 +66,27 @@ const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.si
   border-radius: var(--radius-md);
   box-shadow: var(--btn-shadow);
   cursor: pointer;
-  transition:
-    transform var(--dur-1) var(--ease-out),
-    background-color var(--dur-2) var(--ease-out),
-    border-color var(--dur-2) var(--ease-out),
-    color var(--dur-2) var(--ease-out);
+  transition: transform var(--dur-1) var(--ease-out);
+}
+
+/* Hover steps the shadow up by fading in a deeper layer (opacity only). */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn--ghost::after {
+  display: none;
 }
 
 .btn--lg {
@@ -126,17 +142,7 @@ const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.si
   transition: transform var(--dur-2) var(--ease-out);
 }
 
-.btn__arrow:dir(rtl) {
-  scale: -1 1;
-}
-
 .btn:hover .btn__arrow {
-  transform: translateX(3px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn:hover .btn__arrow {
-    transform: none;
-  }
+  transform: translateX(var(--nudge));
 }
 </style>

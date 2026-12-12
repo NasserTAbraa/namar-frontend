@@ -4,8 +4,6 @@ const localePath = useLocalePath()
 const { data: services } = await useServices()
 
 usePageSeo({ title: () => t('services.seoTitle'), description: () => t('services.seoDescription') })
-
-const topicFor = { recruitment: 'hiring', consulting: 'consulting', correspondence: 'correspondence' } as const
 </script>
 
 <template>
@@ -56,7 +54,7 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
             {{ service.summary }}
           </p>
           <UiButton
-            :to="localePath({ path: '/contact', query: { topic: topicFor[service.key] } })"
+            :to="localePath({ path: '/contact', query: { topic: SERVICE_TOPIC[service.key] } })"
             arrow
           >
             {{ $t('services.cta') }}
@@ -132,7 +130,7 @@ const topicFor = { recruitment: 'hiring', consulting: 'consulting', corresponden
   text-decoration: none;
   font-size: var(--text-sm);
   font-weight: 500;
-  transition: border-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
+  transition: transform var(--dur-1) var(--ease-out);
 }
 
 .toc a:hover {

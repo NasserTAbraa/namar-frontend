@@ -1,12 +1,14 @@
 <script setup lang="ts">
 /** Decorative SVG art for the service tiles, drawn from the brand shapes. Colours come from tokens. */
-defineProps<{ kind: 'recruitment' | 'consulting' | 'correspondence' }>()
+import type { ServiceKey } from '~/utils/services'
+
+defineProps<{ kind: ServiceKey }>()
 </script>
 
 <template>
   <div
     class="art"
-    :class="{ 'art--directional': kind !== 'correspondence' }"
+    :class="{ 'mirror-rtl': kind !== 'correspondence' }"
     aria-hidden="true"
   >
     <!-- Recruitment: many profiles narrow to one match. -->
@@ -144,11 +146,6 @@ defineProps<{ kind: 'recruitment' | 'consulting' | 'correspondence' }>()
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-}
-
-/* Directional art reads toward the inline end, so it mirrors in RTL (the letters art does not). */
-.art--directional svg:dir(rtl) {
-  scale: -1 1;
 }
 
 .line {

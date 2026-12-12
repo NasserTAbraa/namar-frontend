@@ -52,7 +52,6 @@ a {
   color: var(--color-link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: color var(--dur-1) var(--ease-out);
 }
 
 a:hover {

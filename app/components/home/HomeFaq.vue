@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
 const { data: home } = await useSiteContent('home')
-const faq = computed(() => home.value?.faq ?? [])
+const faq = computed(() => home.value?.faq.items ?? [])
+const placeholder = computed(() => home.value?.faq.placeholder ?? false)
 </script>
 
 <template>
@@ -19,6 +20,7 @@ const faq = computed(() => home.value?.faq ?? [])
           {{ $t('home.faqTitle') }}
         </h2>
         <p>{{ $t('home.faqLead') }}</p>
+        <UiPlaceholderBadge v-if="placeholder" />
         <UiButton
           :to="localePath({ path: '/contact', query: { topic: 'other' } })"
           variant="secondary"
@@ -122,7 +124,7 @@ const faq = computed(() => home.value?.faq ?? [])
   block-size: 2rem;
   border-radius: 50%;
   border: var(--border-width) solid var(--color-border);
-  transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .faq__icon::before,

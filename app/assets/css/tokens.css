@@ -178,9 +178,13 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --rise: 16px;
-  --lift: 2px;
+  --lift: 2px; /* buttons, pills */
+  --lift-card: 4px; /* cards and tiles */
+  --nudge: 3px; /* arrow shift on hover */
   --float: 6px;
   --stagger: 70ms;
+  --loop-float: 6s; /* ambient loops: the brief's one exception to the 600ms ceiling */
+  --loop-marquee: 40s;
 
   color-scheme: light;
 }
@@ -245,6 +249,8 @@
   :root {
     --rise: 0px;
     --lift: 0px;
+    --lift-card: 0px;
+    --nudge: 0px;
     --float: 0px;
     --stagger: 0ms;
   }

@@ -190,7 +190,6 @@ onMounted(() => {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
 }
 
 .icon-btn:hover {
