@@ -3,32 +3,40 @@ import type { RouteLocationRaw } from 'vue-router'
 
 const props = withDefaults(defineProps<{
   to?: RouteLocationRaw
-  variant?: 'primary' | 'secondary'
-  /** 'band' adapts colours for the navy hero and CTA bands. */
-  tone?: 'default' | 'band'
+  variant?: 'primary' | 'secondary' | 'ghost'
+  size?: 'md' | 'lg'
+  /** Trailing arrow that shifts on hover; mirrors in RTL. */
+  arrow?: boolean
   type?: 'button' | 'submit'
   disabled?: boolean
-}>(), { variant: 'primary', tone: 'default', type: 'button' })
+}>(), { variant: 'primary', size: 'md', type: 'button' })
 
-const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.tone}`])
+const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.size}`])
 </script>
 
 <template>
-  <NuxtLink
-    v-if="to"
+  <component
+    :is="to ? resolveComponent('NuxtLink') : 'button'"
     :to="to"
+    :type="to ? undefined : type"
+    :disabled="to ? undefined : disabled"
     :class="classes"
   >
     <slot />
-  </NuxtLink>
-  <button
-    v-else
-    :type="type"
-    :class="classes"
-    :disabled="disabled"
-  >
-    <slot />
-  </button>
+    <svg
+      v-if="arrow"
+      class="btn__arrow"
+      viewBox="0 0 20 20"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+  </component>
 </template>
 
 <style scoped>
@@ -36,66 +44,99 @@ const classes = computed(() => ['btn', `btn--${props.variant}`, `btn--${props.to
   --btn-bg: var(--color-primary);
   --btn-fg: var(--color-on-primary);
   --btn-bg-hover: var(--color-primary-hover);
-  --btn-border: var(--color-primary);
+  --btn-border: transparent;
+  --btn-shadow: var(--shadow-1);
 
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-block-size: var(--target-min);
-  padding: var(--space-3) var(--space-5);
-  font-family: var(--font-display);
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--text-sm);
   line-height: 1.3;
   text-decoration: none;
+  white-space: nowrap;
   color: var(--btn-fg);
   background: var(--btn-bg);
-  border: 2px solid var(--btn-border);
-  border-radius: var(--radius-sm);
-  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+  border: var(--border-width) solid var(--btn-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
 }
 
-/* The logo's bevelled N: one cut corner on primary buttons, mirrored in RTL via the logical radius. */
-.btn--primary {
-  border-start-end-radius: var(--chamfer);
-  corner-start-end-shape: bevel;
+.btn--lg {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
 }
 
 .btn:hover {
   color: var(--btn-fg);
   background: var(--btn-bg-hover);
-  border-color: var(--btn-bg-hover);
+  transform: translateY(calc(var(--lift) * -1));
 }
 
-.btn--secondary {
-  --btn-bg: transparent;
-  --btn-fg: var(--color-link);
-  --btn-border: currentColor;
-  --btn-bg-hover: var(--color-surface);
-}
-
-.btn--secondary:hover {
-  border-color: var(--btn-fg);
-}
-
-.btn--band.btn--primary {
-  --btn-bg: var(--band-primary);
-  --btn-fg: var(--band-on-primary);
-  --btn-bg-hover: var(--band-primary-hover);
-  --btn-border: var(--band-primary);
-}
-
-.btn--band.btn--secondary {
-  --btn-fg: var(--band-text);
-  --btn-bg-hover: transparent;
-}
-
-.btn--band.btn--secondary:hover {
-  --btn-fg: var(--band-link);
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:disabled {
+  opacity: 0.55;
   cursor: progress;
+  transform: none;
+}
+
+.btn--secondary {
+  --btn-bg: var(--color-raised);
+  --btn-fg: var(--color-text);
+  --btn-bg-hover: var(--color-raised);
+  --btn-border: var(--color-border);
+}
+
+.btn--secondary:hover {
+  --btn-border: var(--color-border-strong);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-link);
+  --btn-bg-hover: transparent;
+  --btn-shadow: none;
+
+  padding-inline: var(--space-2);
+}
+
+.btn--ghost:hover {
+  --btn-fg: var(--color-link-hover);
+
+  transform: none;
+}
+
+.btn__arrow {
+  flex-shrink: 0;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.btn__arrow:dir(rtl) {
+  scale: -1 1;
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover .btn__arrow {
+    transform: none;
+  }
 }
 </style>

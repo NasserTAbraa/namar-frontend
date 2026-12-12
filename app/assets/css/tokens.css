@@ -1,122 +1,132 @@
 /*
- * Design tokens. The ONLY place colour values are defined.
- * Brand values are taken verbatim from logo.svg; scales are OKLCH-derived (see docs/design-brief.md).
- * Components must use semantic tokens (--color-*), never scale or brand tokens directly for text.
+ * Design tokens: the ONLY place colour values are defined (enforced by `npm run check:colors`).
+ * Colour follows 60/30/10 (docs/design-brief-v2.md §1):
+ *   60% warm paper surface · 30% brand-tinted mist + hairlines · 10% logo blue (+ ~3% amber).
+ * Components use semantic tokens (--color-*, --band-*, --cta-*), never the raw --c-* palette.
+ * Every text pair is WCAG AA; contrast ratios are noted beside the values.
  */
 :root {
-  /* Brand (exact logo values) */
-  --brand-navy-deep: #00152f;
-  --brand-navy: #003b85;
-  --brand-blue: #168cff;
-  --brand-blue-2: #087bdb;
-  --brand-silver: #aeb8c4;
-  --brand-steel: #65717e;
+  /* ---------- Raw palette: light ---------- */
+  --c-paper: #f7f7f4;
+  --c-white: #ffffff;
+  --c-mist: #eceff4;
+  --c-mist-2: #e2e7ef;
+  --c-hair: #d9dee6;
+  --c-hair-strong: #7a8494; /* 3.8:1 on white: input borders */
+  --c-ink: #11151c; /* 17.1:1 on paper */
+  --c-ink-2: #3d4552; /* 9.0:1 */
+  --c-ink-3: #5b6472; /* 5.6:1 on paper, 4.8:1 on mist-2 */
 
-  /* Navy scale */
-  --navy-50: #eff6ff;
-  --navy-100: #dce9fc;
-  --navy-200: #bbd3f5;
-  --navy-300: #8eb3e9;
-  --navy-400: #6193dc;
-  --navy-500: #3d74c3;
-  --navy-600: #2359a5;
-  --navy-700: #003b85;
-  --navy-800: #00285f;
-  --navy-900: #00152f;
+  /* Logo blues */
+  --c-navy: #003b85; /* white on it 10.7:1 */
+  --c-navy-deep: #00152f;
+  --c-electric: #168cff; /* graphics only, never text */
+  --c-electric-soft: #dbe8ff;
+  --c-link: #0b5cc2; /* 5.9:1 on paper */
 
-  /* Accent (electric blue) scale */
-  --blue-50: #eff6ff;
-  --blue-100: #d9eaff;
-  --blue-200: #b2d4ff;
-  --blue-300: #77b5ff;
-  --blue-400: #3796ff;
-  --blue-500: #007fed;
-  --blue-600: #0068c4;
-  --blue-700: #004280;
+  /* Single warm accent (amber) */
+  --c-amber: #f2a93b; /* ink on it 9.2:1 */
+  --c-amber-soft: #fdf0da;
+  --c-amber-ink: #9a5a00; /* 4.9:1 on amber-soft */
 
-  /* Neutrals tinted with the navy hue */
-  --neutral-0: #fdffff;
-  --neutral-50: #f6f9fd;
-  --neutral-100: #eef0f4;
-  --neutral-200: #dfe1e5;
-  --neutral-300: #c0c8d3;
-  --neutral-400: #989faa;
-  --neutral-500: #717882;
-  --neutral-600: #555b65;
-  --neutral-700: #3c434c;
-  --neutral-800: #232932;
-  --neutral-900: #11161e;
-  --white: #ffffff;
+  /* Ink feature band (light theme) */
+  --c-band: #0d1420; /* band text 16.4:1 */
+  --c-band-raised: #151e2d;
+  --c-band-line: #263247;
+  --c-band-text: #eef2f7;
+  --c-band-muted: #a8b3c4; /* 7.9:1 on band-raised */
+  --c-band-link: #7fb8ff; /* 9.0:1 */
 
-  /* Dark-theme surfaces derived from --brand-navy-deep */
-  --navy-deep-surface: #0a2344;
-  --navy-deep-raised: #11305a;
-  --navy-deep-border: #1d3a63;
-  --navy-deep-border-strong: #6b7d97;
-  --navy-deep-muted: #a9b4c4;
+  /* Dark theme: neutral charcoal, not navy */
+  --c-d-paper: #0f1217;
+  --c-d-surface: #161a21;
+  --c-d-raised: #1d222b;
+  --c-d-hair: #2a313c;
+  --c-d-hair-strong: #6f7a8a; /* 4.0:1 on surface */
+  --c-d-text: #eceff3; /* 16.3:1 */
+  --c-d-muted: #a3acb9; /* 8.2:1 on paper, 7.0:1 on raised */
+  --c-d-link: #7fb8ff; /* 9.1:1 */
+  --c-d-primary: #5aa2ff; /* dark ink on it 7.2:1 */
+  --c-d-amber: #f2b65a; /* 10.4:1 */
+  --c-d-amber-soft: #2a2317;
+  --c-d-glow: #142540;
+  --c-d-band: #07090c;
 
   /* Status */
-  --green-700: #1a7f4b;
-  --green-300: #4ccb8a;
-  --amber-700: #8a5a00;
-  --amber-300: #e6b450;
-  --red-700: #c0262d;
-  --red-300: #ff8a8e;
+  --c-green: #1a7f4b;
+  --c-green-light: #4ccb8a;
+  --c-red: #c0262d;
+  --c-red-light: #ff8a8e;
 
-  /* ---------- Semantic tokens: light (default) ---------- */
-  --color-bg: var(--neutral-0);
-  --color-surface: var(--neutral-50);
-  --color-surface-raised: var(--white);
-  --color-text: var(--neutral-900);
-  --color-text-muted: var(--neutral-600);
-  --color-heading: var(--brand-navy-deep);
-  --color-link: var(--brand-navy);
-  --color-link-hover: var(--blue-600);
-  --color-accent-text: var(--blue-600);
-  --color-primary: var(--navy-800);
-  --color-primary-hover: var(--brand-navy);
-  --color-on-primary: var(--white);
-  --color-border: var(--neutral-200);
-  --color-border-strong: var(--neutral-500);
-  --color-focus: var(--blue-600);
-  --color-success: var(--green-700);
-  --color-warning: var(--amber-700);
-  --color-error: var(--red-700);
-  --color-placeholder-bg: var(--navy-50);
-  --color-placeholder-text: var(--navy-700);
-  --color-quote-rule: var(--brand-silver);
-  --color-backdrop: var(--brand-navy-deep);
+  /* ---------- Semantic colour: light (default) ---------- */
+  --color-bg: var(--c-paper);
+  --color-surface: var(--c-mist); /* tinted sections, bento tiles */
+  --color-surface-2: var(--c-mist-2);
+  --color-raised: var(--c-white); /* cards, inputs */
+  --color-text: var(--c-ink);
+  --color-text-2: var(--c-ink-2);
+  --color-text-muted: var(--c-ink-3);
+  --color-heading: var(--c-ink);
+  --color-link: var(--c-link);
+  --color-link-hover: var(--c-navy);
+  --color-primary: var(--c-navy);
+  --color-primary-hover: var(--c-navy-deep);
+  --color-on-primary: var(--c-white);
+  --color-border: var(--c-hair);
+  --color-border-strong: var(--c-hair-strong);
+  --color-focus: var(--c-link);
+  --color-graphic: var(--c-electric);
+  --color-graphic-2: var(--c-navy);
+  --color-glow: var(--c-electric-soft);
+  --color-warm: var(--c-amber);
+  --color-warm-soft: var(--c-amber-soft);
+  --color-warm-ink: var(--c-amber-ink);
+  --color-success: var(--c-green);
+  --color-error: var(--c-red);
+  --color-header-glass: color-mix(in srgb, var(--c-paper) 74%, transparent);
+  --color-backdrop: color-mix(in srgb, var(--c-ink) 45%, transparent);
+  --color-shadow: var(--c-ink);
+  --color-shadow-tint: var(--c-navy);
 
-  /* The navy "band" (hero, footer) is navy in both themes */
-  --band-bg: var(--brand-navy-deep);
-  --band-text: var(--neutral-50);
-  --band-muted: var(--navy-deep-muted);
-  --band-accent: var(--brand-blue);
-  --band-link: var(--blue-300);
-  --band-border: var(--navy-deep-border);
-  --band-swoosh: var(--brand-silver);
-  --band-swoosh-shade: var(--brand-steel);
-  --band-primary: var(--blue-300);
-  --band-primary-hover: var(--blue-200);
-  --band-on-primary: var(--brand-navy-deep);
+  /* The one dark "feature" band per page */
+  --band-bg: var(--c-band);
+  --band-raised: var(--c-band-raised);
+  --band-line: var(--c-band-line);
+  --band-text: var(--c-band-text);
+  --band-muted: var(--c-band-muted);
+  --band-link: var(--c-band-link);
+  --band-graphic: var(--c-electric);
+  --band-warm: var(--c-amber);
+
+  /* The contained CTA card: the page's largest blue moment */
+  --cta-bg: var(--c-navy);
+  --cta-bg-2: var(--c-navy-deep);
+  --cta-text: var(--c-white);
+  --cta-muted: var(--c-mist-2);
+  --cta-btn: var(--c-white);
+  --cta-on-btn: var(--c-navy);
 
   /* ---------- Type ---------- */
-  --font-display: 'Alexandria', system-ui, sans-serif;
+
+  /* One stack for both scripts: Bricolage has no Arabic glyphs, so Arabic falls through to Readex Pro. */
+  --font-display: 'Bricolage Grotesque', 'Readex Pro', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --text-xs: 0.875rem;
+  --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-md: 1.3125rem;
-  --text-lg: clamp(1.375rem, 1.1rem + 1vw, 1.625rem);
-  --text-xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.0625rem);
-  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.5625rem);
-  --text-3xl: clamp(2.125rem, 1.4rem + 3vw, 3.25rem);
-  --text-hero: clamp(2.5rem, 1.5rem + 4.4vw, 4rem);
-  --leading-body: 1.8;
-  --leading-tight: 1.25;
-  --measure: 70ch;
+  --text-md: 1.1875rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  --text-display: clamp(2.5rem, 1.5rem + 4.2vw, 4.5rem);
+  --leading-body: 1.6;
+  --leading-heading: 1.08;
+  --leading-display: 1.02;
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.015em;
+  --measure: 65ch;
 
-  /* ---------- Space ---------- */
+  /* ---------- Space & layout ---------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -127,67 +137,112 @@
   --space-8: 3rem;
   --space-9: 4rem;
   --space-10: 5rem;
-  --space-11: 6rem;
-  --space-12: 8rem;
-  --section-gap: clamp(4rem, 10vw, 8rem);
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --space-section-half: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  --container: 76rem;
+  --container-wide: 90rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --content-max: 75rem;
+  --grid-gap: clamp(1rem, 2vw, 1.5rem);
+  --header-h: 4.5rem;
 
-  /* ---------- Shape ---------- */
-  --radius-sm: 4px;
-  --radius-md: 10px;
+  /* ---------- Shape & depth ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
-  --chamfer: 10px;
   --border-width: 1px;
   --focus-width: 2px;
   --target-min: 44px;
+  --shadow-1:
+    0 1px 1px color-mix(in srgb, var(--color-shadow) 5%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--color-shadow) 8%, transparent);
+  --shadow-2:
+    0 1px 1px color-mix(in srgb, var(--color-shadow) 4%, transparent),
+    0 8px 24px -8px color-mix(in srgb, var(--color-shadow) 14%, transparent),
+    0 24px 48px -24px color-mix(in srgb, var(--color-shadow-tint) 22%, transparent);
+  --shadow-3:
+    0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent),
+    0 16px 32px -12px color-mix(in srgb, var(--color-shadow) 18%, transparent),
+    0 40px 80px -32px color-mix(in srgb, var(--color-shadow-tint) 30%, transparent);
 
-  /* ---------- Motion ---------- */
+  /* ---------- Motion (docs/design-brief-v2.md §5) ---------- */
+  --dur-1: 150ms; /* micro */
+  --dur-2: 240ms; /* hover / state */
+  --dur-3: 400ms; /* reveal */
+  --dur-4: 600ms; /* hero entrance, line draw, counters */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 200ms;
-  --duration-draw: 900ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --rise: 16px;
+  --lift: 2px;
+  --float: 6px;
+  --stagger: 70ms;
 
   color-scheme: light;
 }
 
-:root:lang(en) {
-  --leading-body: 1.6;
+/* Arabic: taller line-height (ascenders/descenders clip at Latin values) and no tracking (breaks joins). */
+:root:lang(ar) {
+  --leading-heading: 1.3;
+  --leading-display: 1.25;
+  --tracking-display: 0;
+  --tracking-heading: 0;
+  --leading-body: 1.75;
 }
 
-/* ---------- Semantic tokens: dark ---------- */
+/* ---------- Semantic colour: dark ---------- */
 :root.dark {
-  --color-bg: var(--brand-navy-deep);
-  --color-surface: var(--navy-deep-surface);
-  --color-surface-raised: var(--navy-deep-raised);
-  --color-text: var(--neutral-50);
-  --color-text-muted: var(--navy-deep-muted);
-  --color-heading: var(--white);
-  --color-link: var(--blue-300);
-  --color-link-hover: var(--blue-200);
-  --color-accent-text: var(--blue-300);
-  --color-primary: var(--blue-300);
-  --color-primary-hover: var(--blue-200);
-  --color-on-primary: var(--brand-navy-deep);
-  --color-border: var(--navy-deep-border);
-  --color-border-strong: var(--navy-deep-border-strong);
-  --color-focus: var(--blue-300);
-  --color-success: var(--green-300);
-  --color-warning: var(--amber-300);
-  --color-error: var(--red-300);
-  --color-placeholder-bg: var(--navy-deep-raised);
-  --color-placeholder-text: var(--blue-200);
-
-  /* Band sits on a slightly lifted navy in dark mode so it stays distinct from the page. */
-  --band-bg: var(--navy-deep-surface);
+  --color-bg: var(--c-d-paper);
+  --color-surface: var(--c-d-surface);
+  --color-surface-2: var(--c-d-raised);
+  --color-raised: var(--c-d-raised);
+  --color-text: var(--c-d-text);
+  --color-text-2: var(--c-d-text);
+  --color-text-muted: var(--c-d-muted);
+  --color-heading: var(--c-d-text);
+  --color-link: var(--c-d-link);
+  --color-link-hover: var(--c-d-text);
+  --color-primary: var(--c-d-primary);
+  --color-primary-hover: var(--c-d-link);
+  --color-on-primary: var(--c-d-paper);
+  --color-border: var(--c-d-hair);
+  --color-border-strong: var(--c-d-hair-strong);
+  --color-focus: var(--c-d-link);
+  --color-graphic: var(--c-d-primary);
+  --color-graphic-2: var(--c-d-link);
+  --color-glow: var(--c-d-glow);
+  --color-warm: var(--c-d-amber);
+  --color-warm-soft: var(--c-d-amber-soft);
+  --color-warm-ink: var(--c-d-amber);
+  --color-success: var(--c-green-light);
+  --color-error: var(--c-red-light);
+  --color-header-glass: color-mix(in srgb, var(--c-d-paper) 74%, transparent);
+  --color-backdrop: color-mix(in srgb, var(--c-d-band) 70%, transparent);
+  --color-shadow: var(--c-d-band);
+  --color-shadow-tint: var(--c-d-band);
+  --band-bg: var(--c-d-band);
+  --band-raised: var(--c-d-surface);
+  --band-line: var(--c-d-hair);
+  --band-link: var(--c-d-link);
+  --band-graphic: var(--c-d-primary);
+  --band-warm: var(--c-d-amber);
+  --cta-bg: var(--c-d-raised);
+  --cta-bg-2: var(--c-d-surface);
+  --cta-text: var(--c-d-text);
+  --cta-muted: var(--c-d-muted);
+  --cta-btn: var(--c-d-primary);
+  --cta-on-btn: var(--c-d-paper);
 
   color-scheme: dark;
 }
 
+/* Reduced motion: keep simple fades, drop distance, stagger, lift and float. */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-fast: 0ms;
-    --duration-base: 0ms;
-    --duration-draw: 0ms;
+    --rise: 0px;
+    --lift: 0px;
+    --float: 0px;
+    --stagger: 0ms;
   }
 }

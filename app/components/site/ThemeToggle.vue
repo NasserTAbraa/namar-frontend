@@ -21,62 +21,101 @@ function cycle() {
       class="theme"
       :aria-label="label"
       :title="label"
+      :data-mode="current"
       @click="cycle"
     >
+      <!-- All three icons are stacked; the active one rotates/scales in (transform + opacity only). -->
       <svg
+        class="theme__icon theme__icon--light"
         viewBox="0 0 24 24"
-        width="20"
-        height="20"
         aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
       >
-        <template v-if="current === 'light'">
-          <circle
-            cx="12"
-            cy="12"
-            r="4"
-          />
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-        </template>
-        <path
-          v-else-if="current === 'dark'"
-          d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
+        <circle
+          cx="12"
+          cy="12"
+          r="4"
         />
-        <template v-else>
-          <rect
-            x="3"
-            y="4"
-            width="18"
-            height="13"
-            rx="2"
-          />
-          <path d="M8 21h8M12 17v4" />
-        </template>
+        <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+      </svg>
+      <svg
+        class="theme__icon theme__icon--dark"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+      </svg>
+      <svg
+        class="theme__icon theme__icon--system"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="8"
+        />
+        <path
+          d="M12 4a8 8 0 0 1 0 16Z"
+          class="theme__fill"
+        />
       </svg>
     </button>
     <template #fallback>
-      <span class="theme theme--placeholder" />
+      <span class="theme" />
     </template>
   </ClientOnly>
 </template>
 
 <style scoped>
 .theme {
+  position: relative;
   display: inline-grid;
   place-items: center;
   inline-size: var(--target-min);
   block-size: var(--target-min);
   padding: 0;
-  background: none;
-  color: inherit;
-  border: var(--border-width) solid var(--band-border);
-  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
 }
 
 .theme:hover {
-  border-color: var(--band-accent);
+  border-color: var(--color-border-strong);
+  background: var(--color-raised);
+}
+
+.theme__icon {
+  grid-area: 1 / 1;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-3) var(--ease-out);
+}
+
+.theme__fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.theme[data-mode='light'] .theme__icon--light,
+.theme[data-mode='dark'] .theme__icon--dark,
+.theme[data-mode='system'] .theme__icon--system {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme__icon {
+    transform: none;
+  }
 }
 </style>

@@ -40,10 +40,10 @@
   "home": {
     "seoTitle": "Recruitment and business consulting",
     "seoDescription": "Namar connects companies with the right candidates and supports businesses with consulting and correspondence. Based in Tartous, working internationally.",
-    "heroTitle": "We find the people your company needs.",
-    "heroLead": "Recruitment, business consulting and correspondence, from Tartous to employers worldwide.",
-    "heroPrimary": "Tell us who you need",
-    "heroSecondary": "Browse open jobs",
+    "heroTitle": "The right people, matched with care.",
+    "heroLead": "Namar connects companies with proven candidates, and backs them with business consulting and correspondence.",
+    "heroPrimary": "Hire talent",
+    "heroSecondary": "Find a job",
     "sideEmployers": "For companies",
     "sideCandidates": "For candidates",
     "howTitle": "How it works",
@@ -89,7 +89,22 @@
     "trustTitle": "What clients say",
     "ctaTitle": "Tell us who you're looking for.",
     "ctaText": "Describe the role in a few lines. We'll reply within two working days.",
-    "ctaButton": "Contact us"
+    "ctaButton": "Contact us",
+    "heroTrust": "Based in Tartous, Syria. Hiring locally and internationally.",
+    "heroVisual": {
+      "label": "Illustration: a candidate profile linked to a job opening, marked as matched.",
+      "candidateRole": "Senior accountant",
+      "candidateMeta": "Candidate, 8 years’ experience",
+      "match": "86% role match",
+      "jobTitle": "Operations manager",
+      "jobMeta": "Tartous, full time",
+      "jobTags": [
+        "Logistics",
+        "Hybrid"
+      ],
+      "matched": "Matched",
+      "next": "Interview booked"
+    }
   },
   "services": {
     "seoTitle": "Our services",

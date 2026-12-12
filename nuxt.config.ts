@@ -13,7 +13,8 @@ export default defineNuxtConfig({
     'nuxt-schema-org',
   ],
 
-  devtools: { enabled: true },
+  // Opt-in: DevTools injects an onboarding element that overflowed RTL pages by 96px (docs/design-brief-v2.md §0).
+  devtools: { enabled: process.env.NUXT_DEVTOOLS === '1' },
 
   app: {
     head: {
@@ -24,8 +25,9 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' },
       ],
       meta: [
-        // Browser UI colour; must be a literal. Mirrors --brand-navy-deep in tokens.css.
-        { name: 'theme-color', content: '#00152f' },
+        // Browser UI colour; must be literals. Mirror --c-paper / --c-d-paper in tokens.css.
+        { name: 'theme-color', content: '#f7f7f4', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0f1217', media: '(prefers-color-scheme: dark)' },
       ],
     },
   },
@@ -35,6 +37,7 @@ export default defineNuxtConfig({
     '~/assets/css/tokens.css',
     '~/assets/css/base.css',
     '~/assets/css/layout.css',
+    '~/assets/css/motion.css',
   ],
 
   site: {
@@ -63,6 +66,11 @@ export default defineNuxtConfig({
     },
   },
 
+  // Native page/language-switch crossfade (motion.css disables it for reduced motion).
+  experimental: {
+    viewTransition: true,
+  },
+
   compatibilityDate: '2026-12-01',
 
   nitro: {
@@ -89,7 +97,9 @@ export default defineNuxtConfig({
       subsets: ['arabic', 'latin'],
     },
     families: [
-      { name: 'Alexandria', provider: 'google', weights: ['600 800'] },
+      // Latin display (variable, optical size). Arabic display falls through to Readex Pro.
+      { name: 'Bricolage Grotesque', provider: 'google', weights: ['500 800'], subsets: ['latin'] },
+      { name: 'Readex Pro', provider: 'google', weights: ['500 700'], subsets: ['arabic'] },
       { name: 'IBM Plex Sans Arabic', provider: 'google', weights: [400, 500, 600] },
     ],
   },

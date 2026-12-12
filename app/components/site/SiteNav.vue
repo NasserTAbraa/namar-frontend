@@ -36,35 +36,68 @@ const items = [
   gap: var(--space-1);
 }
 
-.nav--vertical {
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
 .nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-block-size: var(--target-min);
   padding-inline: var(--space-3);
-  color: inherit;
+  color: var(--color-text-2);
   font-weight: 500;
+  font-size: var(--text-sm);
   text-decoration: none;
-  border-block-end: 2px solid transparent;
+}
+
+/* Underline grows from the inline start (origin flips in RTL); transform only. */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--space-3);
+  inset-block-end: 0.55rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--color-graphic);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.nav__link:dir(rtl)::after {
+  transform-origin: right;
+}
+
+.nav__link:hover,
+.nav__link.router-link-active {
+  color: var(--color-text);
+}
+
+.nav__link:hover::after,
+.nav__link.router-link-active::after {
+  transform: scaleX(1);
+}
+
+.nav--vertical {
+  flex-direction: column;
+  gap: 0;
+}
+
+.nav--vertical li + li {
+  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 .nav--vertical .nav__link {
+  display: flex;
+  min-block-size: 3.75rem;
+  padding-inline: 0;
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 600;
-  padding-inline: 0;
+  color: var(--color-text);
 }
 
-.nav__link:hover {
-  color: inherit;
-  border-block-end-color: var(--band-accent);
-}
-
-.nav__link.router-link-active {
-  border-block-end-color: currentColor;
+.nav--vertical .nav__link::after {
+  inset-inline: 0 auto;
+  inset-block-end: 0.9rem;
+  inline-size: 2.5rem;
 }
 </style>

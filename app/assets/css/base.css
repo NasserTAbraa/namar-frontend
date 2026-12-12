@@ -3,7 +3,7 @@ html {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 100%;
-  scroll-padding-block-start: 5rem;
+  scroll-padding-block-start: calc(var(--header-h) + var(--space-4));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -23,15 +23,16 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
   color: var(--color-heading);
-  line-height: var(--leading-tight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   font-weight: 700;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-3xl);
-  font-weight: 800;
+  font-size: var(--text-2xl);
 }
 
 h2 {
@@ -39,7 +40,7 @@ h2 {
 }
 
 h3 {
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
@@ -51,6 +52,7 @@ a {
   color: var(--color-link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition: color var(--dur-1) var(--ease-out);
 }
 
 a:hover {
@@ -59,17 +61,13 @@ a:hover {
 
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
 }
 
 ::selection {
   background: var(--color-primary);
   color: var(--color-on-primary);
-}
-
-/* Latin wordmark-like content inside Arabic text */
-[lang='en'] {
-  font-feature-settings: normal;
 }
 
 .visually-hidden {
@@ -87,6 +85,7 @@ a:hover {
 /* Long-form copy rendered from @nuxt/content */
 .prose {
   max-inline-size: var(--measure);
+  color: var(--color-text-2);
 }
 
 .prose > :first-child {
@@ -120,8 +119,12 @@ a:hover {
   margin-block-start: var(--space-2);
 }
 
+.prose li::marker {
+  color: var(--color-graphic);
+}
+
 .prose blockquote {
-  border-inline-start: 3px solid var(--color-border-strong);
+  border-inline-start: 3px solid var(--color-warm);
   padding-inline-start: var(--space-4);
   color: var(--color-text-muted);
 }

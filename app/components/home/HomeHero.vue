@@ -4,187 +4,192 @@ const localePath = useLocalePath()
 
 <template>
   <section
-    class="hero"
+    class="hero grain"
     aria-labelledby="hero-title"
   >
-    <div class="container">
-      <h1
-        id="hero-title"
-        class="hero__title"
-      >
-        {{ $t('home.heroTitle') }}
-      </h1>
-      <p class="hero__lead">
-        {{ $t('home.heroLead') }}
-      </p>
+    <div
+      class="deco"
+      aria-hidden="true"
+    >
+      <span class="hero__glow hero__glow--blue" />
+      <span class="hero__glow hero__glow--warm" />
+    </div>
 
-      <div class="crossing">
-        <div class="crossing__end crossing__end--start">
-          <p class="crossing__label">
-            {{ $t('home.sideEmployers') }}
-          </p>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1
+          id="hero-title"
+          class="hero__title enter"
+        >
+          {{ $t('home.heroTitle') }}
+        </h1>
+        <p
+          class="hero__lead enter"
+          style="--i: 1"
+        >
+          {{ $t('home.heroLead') }}
+        </p>
+        <div
+          class="hero__actions enter"
+          style="--i: 2"
+        >
           <UiButton
-            :to="localePath('/contact')"
-            tone="band"
+            :to="localePath({ path: '/contact', query: { topic: 'hiring' } })"
+            size="lg"
+            arrow
           >
             {{ $t('home.heroPrimary') }}
           </UiButton>
-        </div>
-
-        <!-- The logo's swoosh, redrawn as a line that connects the two audiences. -->
-        <svg
-          class="crossing__swoosh"
-          viewBox="0 0 600 160"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            class="crossing__shade"
-            d="M4 150 C 160 158 300 100 400 58 C 480 24 545 14 596 30"
-            pathLength="1"
-          />
-          <path
-            class="crossing__line"
-            d="M4 146 C 160 154 300 96 400 54 C 480 20 545 10 596 26"
-            pathLength="1"
-          />
-          <path
-            class="crossing__shine"
-            d="M4 144 C 160 152 300 94 400 52 C 480 18 545 8 596 24"
-            pathLength="1"
-          />
-        </svg>
-
-        <div class="crossing__end crossing__end--end">
-          <p class="crossing__label">
-            {{ $t('home.sideCandidates') }}
-          </p>
           <UiButton
             :to="localePath('/jobs')"
             variant="secondary"
-            tone="band"
+            size="lg"
           >
             {{ $t('home.heroSecondary') }}
           </UiButton>
         </div>
+        <p
+          class="hero__trust enter"
+          style="--i: 3"
+        >
+          <span
+            class="hero__dot"
+            aria-hidden="true"
+          />
+          {{ $t('home.heroTrust') }}
+        </p>
       </div>
+
+      <HomeHeroVisual class="hero__visual" />
     </div>
   </section>
 </template>
 
 <style scoped>
 .hero {
-  background: var(--band-bg);
-  color: var(--band-text);
-  padding-block: var(--space-10) var(--space-11);
-  overflow: hidden;
+  position: relative;
+  padding-block: var(--space-7) var(--space-section-half);
 }
 
+.hero__glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--color-glow), transparent);
+}
+
+.hero__glow--blue {
+  inline-size: min(70rem, 120vw);
+  aspect-ratio: 1.2;
+  inset-block-start: -20%;
+  inset-inline-end: -25%;
+}
+
+.hero__glow--warm {
+  inline-size: min(36rem, 80vw);
+  aspect-ratio: 1;
+  inset-block-end: -30%;
+  inset-inline-end: 0;
+  background: radial-gradient(closest-side, var(--color-warm-soft), transparent);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.hero__copy {
+  container-type: inline-size;
+}
+
+/*
+ * Sized to the copy column, not the viewport, so the headline sets in two balanced lines at every
+ * width (the longest line, "matched with care.", is ≈8.9em). Floor and ceiling from the type scale.
+ */
 .hero__title {
-  max-inline-size: 15ch;
-  font-size: var(--text-hero);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--band-text);
+  font-size: clamp(2.25rem, 10.9cqi, 4.25rem);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: 700;
+  max-inline-size: 16ch;
+}
+
+.hero__title:lang(ar) {
+  max-inline-size: none;
 }
 
 .hero__lead {
-  max-inline-size: 38rem;
   margin-block-start: var(--space-5);
+  max-inline-size: 44ch;
   font-size: var(--text-md);
-  color: var(--band-muted);
+  color: var(--color-text-2);
 }
 
-.crossing {
+/* Two CTAs share one row at every width: equal halves on phones, natural widths from 30rem. */
+.hero__actions {
   display: grid;
-  gap: var(--space-4);
-  margin-block-start: var(--space-9);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-block-start: var(--space-7);
 }
 
-.crossing__end {
+.hero__actions :deep(.btn) {
+  padding-inline: var(--space-3);
+}
+
+@media (min-width: 30rem) {
+  .hero__actions {
+    display: flex;
+  }
+
+  .hero__actions :deep(.btn) {
+    padding-inline: var(--space-6);
+  }
+}
+
+.hero__trust {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2);
-}
-
-.crossing__label {
+  margin-block-start: var(--space-6);
   font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--band-link);
+  color: var(--color-text-muted);
 }
 
-.crossing__swoosh {
-  inline-size: 100%;
-  block-size: 5rem;
-  overflow: visible;
-}
-
-.crossing__swoosh:dir(rtl) {
-  transform: scaleX(-1);
-}
-
-.crossing__line,
-.crossing__shade,
-.crossing__shine {
-  fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.crossing__line {
-  stroke: var(--band-swoosh);
-  stroke-width: 7;
-}
-
-.crossing__shade {
-  stroke: var(--band-swoosh-shade);
-  stroke-width: 3;
-}
-
-.crossing__shine {
-  stroke: var(--band-text);
-  stroke-width: 1.5;
-  opacity: 0.8;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .crossing__line,
-  .crossing__shade,
-  .crossing__shine {
-    animation: draw var(--duration-draw) var(--ease-out) 200ms both;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
+.hero__dot {
+  flex-shrink: 0;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-warm);
+  box-shadow: 0 0 0 4px var(--color-warm-soft);
 }
 
 @media (min-width: 48rem) {
-  .crossing {
-    grid-template-columns: auto minmax(8rem, 1fr) auto;
-    align-items: stretch;
-    gap: var(--space-5);
+  .hero__visual {
+    inline-size: 80%;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding-block: var(--space-6) var(--space-section);
   }
 
-  .crossing__end--start {
-    justify-content: flex-end;
+  .hero__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    min-block-size: min(calc(100svh - var(--header-h) - var(--space-9)), 42rem);
   }
 
-  .crossing__end--end {
-    justify-content: flex-start;
+  .hero__copy {
+    grid-column: 1 / span 6;
   }
 
-  .crossing__swoosh {
-    block-size: 9rem;
+  .hero__visual {
+    grid-column: 7 / span 6;
+    inline-size: 100%;
   }
 }
 </style>

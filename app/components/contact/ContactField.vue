@@ -84,7 +84,7 @@ label {
 
 .field :slotted(textarea) {
   min-block-size: 10rem;
-  resize: vertical;
+  resize: block;
 }
 
 .field--invalid :slotted(input),
