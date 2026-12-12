@@ -20,7 +20,8 @@
     "brand": "node scripts/build-brand-assets.mjs",
     "check:colors": "node scripts/check-hardcoded-colors.mjs",
     "check:logical": "node scripts/check-logical.mjs",
-    "check:overflow": "node scripts/check-overflow.mjs"
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "deploy": "node scripts/deploy-prod.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",

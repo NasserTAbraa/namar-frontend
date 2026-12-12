@@ -21,7 +21,25 @@ Optional environment variables at build time:
 
 > Values are baked into the static files, so set them **before** `npm run generate`, not on the server.
 
-## 2a. Option A: cPanel "Setup Node.js App"
+## 2. Current setup: GoDaddy Node.js app pulling the `prod` branch
+
+The GoDaddy app is linked to this GitHub repo on the **`prod`** branch, not `main`. `prod` holds only the built site, so GoDaddy installs and builds nothing:
+
+- `server.cjs`: the static file server from `deploy/`
+- `public/`: the generated site
+- `package.json`: `start` and `dev` both run `node server.cjs`
+
+To publish, commit your changes on `main`, then run:
+
+```bash
+npm run deploy
+```
+
+This builds the site, commits the output to `prod` as `Deploy main@<sha>`, and pushes it. Then redeploy or pull in GoDaddy. Never edit `prod` by hand: the next deploy replaces it. To roll back, run `npm run deploy` from an older `main` commit (check it out first), or revert the deploy commit on `prod`.
+
+GoDaddy settings: startup file `server.cjs`, any Node version from 18 up. The server has no dependencies, so installing packages does nothing.
+
+## 2a. Option A: cPanel "Setup Node.js App" (manual upload)
 
 1. In cPanel, open **Setup Node.js App** → **Create Application**.
    - Node.js version: any 18+ (the server has no dependencies)
